@@ -57,5 +57,5 @@ tests/                      unit tests (Node) and end-to-end tests (Playwright)
 
 ## Privacy
 
-No accounts, no ads, no tracking, no network calls. Progress is stored only in the browser
+No accounts, no ads, no tracking, no network calls. After the first visit it also works offline. Progress is stored only in the browser
 (`localStorage`) of the device.

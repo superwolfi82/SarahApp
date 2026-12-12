@@ -23,7 +23,7 @@ The platform rules every game must follow live in [specs/000-platform.md](specs/
 1. Work on a branch (`game/<id>` or `fix/<topic>`).
 2. Create `games/<id>/game.js` (export `id`, `icon`, `color`, `title`, `skills`, `mindset`, `start(root, ctx)`).
    For "find the right one" games, reuse `choiceGame` from `js/lib/choice.js`.
-3. Register it in `js/games.js`.
+3. Register it in `js/games.js` and add its file to `PRECACHE` in `sw.js` (for offline mode).
 4. Use `ctx.correct()`, `ctx.wrong()`, `ctx.finish()` for feedback, never your own scoring or failure screens.
 
 ## 4. Test
@@ -33,7 +33,7 @@ The platform rules every game must follow live in [specs/000-platform.md](specs/
 
 ## 5. Release
 1. Set the spec status to `Released`.
-2. Bump the version in `package.json` **and** `js/version.js`, add a `CHANGELOG.md` entry
+2. Bump the version in `package.json`, `js/version.js` **and** `sw.js`, add a `CHANGELOG.md` entry
    (tests check they agree).
 3. Merge to `main` → GitHub Actions tests and deploys to GitHub Pages automatically.
 

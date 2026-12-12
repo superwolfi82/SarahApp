@@ -1,2 +1,2 @@
 // Keep in sync with package.json and CHANGELOG.md (checked by tests/unit.test.mjs).
-export const VERSION = '0.1.0';
+export const VERSION = '0.2.0';

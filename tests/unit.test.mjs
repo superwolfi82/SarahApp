@@ -59,6 +59,17 @@ test('version is the same in package.json, js/version.js and CHANGELOG.md', () =
   assert.equal(top, VERSION, 'newest CHANGELOG entry must match the version');
 });
 
+test('service worker precaches every app file and has the current version', () => {
+  const sw = read('sw.js');
+  assert.equal(sw.match(/const VERSION = '([^']+)'/)?.[1], VERSION, 'sw.js VERSION must match js/version.js');
+  const listed = new Set([...sw.matchAll(/^\s+'([^']+)',$/gm)].map((m) => m[1]));
+  const walk = (dir) => readdirSync(new URL(dir, root), { withFileTypes: true })
+    .flatMap((d) => (d.isDirectory() ? walk(`${dir}${d.name}/`) : [`${dir}${d.name}`]));
+  const files = ['index.html', 'manifest.webmanifest', ...['assets/', 'css/', 'js/', 'games/'].flatMap(walk)];
+  for (const f of files) assert.ok(listed.has(f), `${f} is missing from PRECACHE in sw.js`);
+  for (const f of listed) if (f !== './') assert.ok(existsSync(new URL(f, root)), `sw.js lists ${f}, which does not exist`);
+});
+
 test('helpers: shuffle keeps items, sampleWith includes the target', () => {
   const list = [1, 2, 3, 4, 5, 6];
   assert.deepEqual(shuffle(list).sort(), list);

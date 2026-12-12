@@ -20,7 +20,6 @@ Ideas for the growing collection. Move an idea into a spec when you want to buil
 | Healthy food plate | nutrition basics | good choices |
 
 ## Platform ideas
-- Offline mode (service worker) so it works without internet once installed
 - Record a parent's voice for prompts instead of the device voice
 - Parents area: simple chart of practice over time
 - More languages (structure already supports it)

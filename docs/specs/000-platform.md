@@ -36,6 +36,8 @@ It should build **diverse skills** (language, numbers, memory, feelings, everyda
 - No build step and no runtime dependencies: plain HTML, CSS and JavaScript modules.
 - **Privacy**: no accounts, no ads, no analytics, no external requests. Emoji instead of image files.
 - Respects "reduce motion".
+- **Works offline** after the first visit (service worker `sw.js`, cache per version). Every app file
+  must be listed in `PRECACHE` in `sw.js` (checked by a unit test).
 
 ## Architecture
 - `index.html` loads `js/app.js` (hash routing: `#/`, `#/play/<id>`, `#/parents`).

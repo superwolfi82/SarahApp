@@ -83,6 +83,18 @@ test('language switch changes the UI', async () => {
   await context.close();
 });
 
+test('works offline after the first visit', async () => {
+  const { page, context, errors } = await openPage('iPad (gen 7)');
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await context.setOffline(true);
+  await page.reload();
+  assert.equal(await page.locator('.tile').count(), GAMES.length);
+  await page.locator('.tile').first().click();
+  await page.locator('.choice').first().waitFor();
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
 test('parents area opens only on a long press', async () => {
   const { page, context } = await openPage('iPad (gen 7)');
   const btn = page.locator('.parents-btn');

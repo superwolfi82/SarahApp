@@ -3,6 +3,12 @@
 All notable changes. Versions follow `MAJOR.MINOR.PATCH`:
 a new game = MINOR, a fix = PATCH, a big redesign = MAJOR.
 
+## [0.2.0] – 2026-12-12
+
+### Added
+- Offline mode: a service worker caches the whole app on the first visit, so it works without
+  internet afterwards (e.g. in the car or on a plane). Updates load in the background.
+
 ## [0.1.0] – 2026-12-12
 
 ### Added

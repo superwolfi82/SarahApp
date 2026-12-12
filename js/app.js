@@ -168,3 +168,8 @@ function hideOverlay() {
 
 window.addEventListener('hashchange', route);
 route();
+
+// Offline support: cache the app after the first visit (see sw.js).
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  navigator.serviceWorker.register('sw.js').catch(() => { /* still works online */ });
+}
