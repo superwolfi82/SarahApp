@@ -5,7 +5,7 @@ All ideas for future games, grouped by skill area. When we want to build one, it
 
 **Status:** 💡 idea · ⭐ next up · 📝 spec written · ✅ game released
 **Effort:** S = reuses an existing mechanic (an afternoon) · M = small new mechanic · L = new kind of game
-**Age:** the age from which it makes sense – the collection grows with her.
+**Age:** the age from which it makes sense – the collection grows with her (from 2½ up to 7+).
 
 ## How to use this list
 
@@ -28,9 +28,11 @@ All ideas for future games, grouped by skill area. When we want to build one, it
 | 🪥 Body, health & habits | My day | 4 |
 | 🎨 Creativity & music | – | 3 |
 | 🧠 Memory & attention | Memory | 3 |
-| 🌱 Growth mindset (across all games) | garden, effort praise | 3 |
+| 🌱 Growth mindset (across all games) | garden, effort praise | 4 |
+| 🚀 Bigger challenges (4½–7+) | – | 13 |
 
-**Gaps:** creativity & music has no game yet; feelings and habits have the most behaviour value.
+**Gaps:** creativity & music and bigger challenges have no game yet; feelings and habits have the most
+behaviour value. For a balanced mix, alternate between an easy area game and a 🚀 challenge.
 
 ---
 
@@ -186,6 +188,95 @@ All ideas for future games, grouped by skill area. When we want to build one, it
 - **Learns:** remembering a sequence of 2, 3, 4 … coloured lights/sounds
 - **Mindset:** "Remembering grows with practice" – the sequence grows by one only after success,
   and shrinks again gently after a miss.
+
+## 🚀 Bigger challenges (4½ – 7+)
+
+Harder games for when the basics are easy. They take longer, need planning and allow real mistakes –
+which is exactly where growth mindset matters most: *"This is hard – that's how your brain grows."*
+
+### I-32 Robot path – first coding / Roboter-Weg · ⭐ · L · 4½+
+- **Learns:** planning a sequence of steps, directions (forward, left, right), computational thinking
+- **Mindset:** debugging is normal – "the robot went the wrong way, let's find the step to fix"
+- **Sketch:** a grid with a robot 🤖 and a flower 🌷. She lays arrow cards, presses ▶️, the robot walks.
+  If it bumps, the wrong arrow lights up and she can change only that one. Levels: 2 steps → 8 steps, then walls.
+
+### I-33 Picture sudoku 4×4 / Bilder-Sudoku · 💡 · M · 5+
+- **Learns:** logical deduction – every picture once per row and column
+- **Mindset:** "think first, then tap"; trying is allowed, wrong pictures can simply be swapped
+- **Sketch:** 4×4 grid with fruit instead of numbers, starting with only 1–2 empty cells, later 6–8.
+
+### I-34 Tangram / Legespiel · 💡 · L · 5+
+- **Learns:** spatial thinking, turning and fitting shapes
+- **Mindset:** persistence – a puzzle that takes several tries
+- **Sketch:** fill a silhouette (cat, house, boat) with 3, later 7 pieces; tap to place, tap again to rotate.
+  A "show me one piece" hint is always available and praised as smart help-seeking.
+
+### I-35 Tower puzzle / Turm-Rätsel · 💡 · M · 5+
+- **Learns:** planning several moves ahead (Tower of Hanoi with 2 → 3 → 4 discs)
+- **Mindset:** "fewer moves next time" – compares with her own last try, never with others
+
+### I-36 Plus & minus with pictures / Rechnen mit Bildern · ⭐ · M · 4½+
+- **Learns:** adding and taking away up to 10 (3 apples + 2 apples), then number sentences
+- **Mindset:** strategies – counting on with fingers, the pictures help when it's hard
+- **Sketch:** a basket gets apples, a bird takes some away – "How many are left?" Builds on *Counting*.
+
+### I-37 Telling the time / Uhr lesen · 💡 · M · 5½+
+- **Learns:** full and half hours, connected to *My day* ("At 7 o'clock we have breakfast")
+- **Sketch:** set the clock hands to match a picture of the day, or pick the right clock.
+
+### I-38 Little shop – money / Kaufladen · 💡 · M · 5+
+- **Learns:** coins (1, 2, 5, 10 cent / euro), paying the right amount, "is it enough?"
+- **Mindset:** saving and choosing – you can't buy everything at once
+- **Sketch:** a shop with prices; drag coins onto the counter; later: get change back.
+
+### I-39 Reading first words / Erste Wörter lesen · 💡 · L · 5+
+- **Learns:** joining letters into short words (OMA, MAMA, HUND / CAT, DOG, SUN)
+- **Mindset:** reading is learned step by step – every word read grows a flower
+- **Sketch:** a word is shown, letters can be tapped to hear their sound, then choose the matching picture.
+  Builds on I-04 (first sounds) and I-05 (letters of her name).
+
+### I-40 Balance scale / Waage · 💡 · M · 5+
+- **Learns:** heavier/lighter, balancing, early equations (1 🍉 = 3 🍎)
+- **Sketch:** put objects on a two-sided scale until it is level; later: "what must go on the other side?"
+
+### I-41 Mirror drawing – symmetry / Spiegelbild · 💡 · M · 5+
+- **Learns:** symmetry, precise looking, fine motor skills
+- **Sketch:** half a butterfly on a dot grid; she completes the other half by tapping dots.
+
+### I-42 Tic-tac-toe vs. the computer / Drei gewinnt · 💡 · M · 4½+
+- **Learns:** simple strategy, thinking about the other player's move
+- **Mindset:** **handling losing** – "You lost this time. What will you try next time?";
+  the computer plays easy at first and gets better when she does
+- **Sketch:** 3×3 board with 🌷 vs ⭐. Rematch button always available.
+
+### I-43 Logic riddles – who lives where? / Wer wohnt wo? · 💡 · M · 6+
+- **Learns:** combining clues ("The cat does not live in the red house. The dog lives next to the cat.")
+- **Mindset:** slow thinking pays off; clues are spoken and can be repeated as often as she likes
+- **Sketch:** 3 houses, 3 animals, 2–3 spoken clues; drag animals into houses.
+
+### I-44 Map & directions / Schatzkarte · 💡 · L · 6+
+- **Learns:** reading a simple map, left/right, north/south later
+- **Sketch:** follow spoken directions on a treasure map to find a hidden chest.
+
+## 🪜 Harder levels for existing games
+
+Instead of only new games, the existing ones can grow with her (difficulty already rises with `ctx.plays`):
+
+| Game | Next challenge level |
+|------|---------------------|
+| 🎈 Colours | light/dark shades (light blue, dark green), colour names spoken in the other language |
+| 🔢 Counting | up to 20, counting in twos, "show me 7 with your fingers", numbers without pictures |
+| 🐮 Animals | sound only, no name: "Who says *moo*?"; baby animals (calf, lamb, chick) |
+| 😊 Feelings | mixed feelings and situations ("happy *and* a bit scared on the first school day") |
+| 🃏 Memory | 8–10 pairs, pairs that only *belong together* (🐶–🦴, 🐝–🍯) instead of identical pictures |
+| 🔺 Shapes | 3-D shapes (ball, cube, cone), counting corners and sides |
+| 🪥 My day | 5–6 steps, find the *one wrong step* in a routine |
+
+### I-45 "Choose the challenge" / Wähle die Herausforderung · ⭐ · M (platform)
+- **What:** before a round she can pick 🌱 easy, 🌿 medium or 🌳 tricky. Choosing the tricky one is praised
+  on its own ("You chose the hard one – that's brave!"), and tricky rounds grow a bigger plant in the garden.
+- **Mindset:** *seeking* challenges is the core of a growth mindset – not avoiding them.
+- **Note:** keeps automatic difficulty as the default; the choice appears after ~5 rounds of a game.
 
 ## 🌱 Growth mindset (platform ideas)
 
