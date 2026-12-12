@@ -43,6 +43,9 @@ async function playToEnd(page, id) {
       }
     } else {
       // Tap a wrong answer first (if any) to exercise the "not yet" path, then the right one.
+      // Wait for the next task or the end-of-round celebration, whichever comes first.
+      await page.locator('.choice[data-answer], .celebrate').first().waitFor();
+      if (await page.locator('.celebrate').isVisible()) return;
       const wrong = page.locator('.choice:not([data-answer])');
       if (step % 2 === 0 && (await wrong.count())) await wrong.first().click();
       await page.locator('.choice[data-answer]').click();

@@ -1,6 +1,6 @@
 // Service worker: makes the Spielgarten work offline after the first visit.
 // Keep VERSION in sync with js/version.js and PRECACHE complete (both checked by tests/unit.test.mjs).
-const VERSION = '0.2.0';
+const VERSION = '0.3.0';
 const CACHE = `spielgarten-${VERSION}`;
 
 const PRECACHE = [
@@ -24,6 +24,8 @@ const PRECACHE = [
   'games/counting/game.js',
   'games/feelings/game.js',
   'games/memory/game.js',
+  'games/routines/game.js',
+  'games/shapes/game.js',
 ];
 
 self.addEventListener('install', (event) => {

@@ -14,12 +14,16 @@ round grows a flower in the child's garden.
 | 🐮 Tiere / Animals | animals and their sounds | curiosity |
 | 😊 Gefühle / Feelings | naming feelings, coping strategies | all feelings are okay |
 | 🃏 Memo / Memory | memory, concentration | persistence – it grows with practice |
+| 🔺 Formen / Shapes | shapes and their features | look carefully |
+| 🪥 Tagesablauf / My day | order of daily routines, hygiene | step by step |
 
 <p>
   <img src="docs/screenshots/home-tablet.png" width="48%" alt="Home screen on a tablet">
   <img src="docs/screenshots/counting-tablet.png" width="48%" alt="Counting game">
   <img src="docs/screenshots/colors-tablet.png" width="48%" alt="Colours game">
   <img src="docs/screenshots/celebrate-tablet.png" width="48%" alt="Celebration after a round">
+  <img src="docs/screenshots/shapes-tablet.png" width="48%" alt="Shapes game">
+  <img src="docs/screenshots/routines-tablet.png" width="48%" alt="My day: putting a routine in order">
 </p>
 
 ## Run it locally
