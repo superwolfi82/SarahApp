@@ -15,8 +15,14 @@ Balloons in different colours. She hears "Tap red!" and taps the red balloon. 5 
 - Right: praise + "That is red."
 - Not yet: "That is blue. Where is red?" – she learns the colour she tapped, too.
 
-## Difficulty over time
-3 balloons; 4 balloons after 3 finished rounds. The same colour is never asked twice in a row.
+## Levels
+Rounds 1–3 easy, 4–5 medium, then she chooses (see platform spec).
+
+| Level | Content |
+|-------|---------|
+| 🌱 Easy | 6 basic colours, 3 balloons |
+| 🌿 Medium | all 8 colours, 4 balloons |
+| 🌳 Tricky | light and dark shades side by side (light blue, blue, dark blue …), 4 balloons |
 
 ## Acceptance criteria
 - [x] Playable without reading (spoken prompt)

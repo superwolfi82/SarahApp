@@ -26,11 +26,17 @@ export const STRINGS = {
       'Mit Üben wirst du immer besser!',
     ],
     newFlower: 'Eine neue Blume wächst in deinem Garten!',
+    newTree: 'Ein großer Baum wächst in deinem Garten, weil du dich getraut hast!',
+    chooseLevel: 'Wie schwer soll es sein?',
+    levels: ['Leicht', 'Mittel', 'Knifflig'],
+    trickyBrave: 'Du hast das Knifflige gewählt. Das ist mutig!',
     parentsTitle: 'Für Eltern',
     parentsIntro:
       'Kleine Lernspiele für Kinder ab etwa 3 Jahren. Jedes Spiel lobt Anstrengung statt Talent, ' +
       'macht aus Fehlern Lernmomente („noch nicht“) und wird mit der Zeit etwas schwieriger. ' +
-      'Für jede geschaffte Runde wächst eine Blume im Garten. Alle Daten bleiben auf diesem Gerät.',
+      'Für jede geschaffte Runde wächst eine Blume im Garten. Nach 5 Runden eines Spiels darf Ihr Kind selbst ' +
+      'wählen, wie schwer es sein soll – wer „knifflig“ wählt, wird für den Mut gelobt und bekommt einen Baum. ' +
+      'Alle Daten bleiben auf diesem Gerät.',
     skills: 'Lernt',
     mindset: 'Haltung',
     rounds: 'Runden',
@@ -61,11 +67,16 @@ export const STRINGS = {
       'The more you practise, the better you get!',
     ],
     newFlower: 'A new flower is growing in your garden!',
+    newTree: 'A big tree is growing in your garden because you were brave!',
+    chooseLevel: 'How hard should it be?',
+    levels: ['Easy', 'Medium', 'Tricky'],
+    trickyBrave: 'You chose the tricky one. That\'s brave!',
     parentsTitle: 'For parents',
     parentsIntro:
       'Small learning games for children from about 3 years. Every game praises effort instead of talent, ' +
       'turns mistakes into learning moments ("not yet") and gets a little harder over time. ' +
-      'Each finished round grows a flower in the garden. All data stays on this device.',
+      'Each finished round grows a flower in the garden. After 5 rounds of a game your child may choose how hard ' +
+      'it should be – choosing "tricky" is praised as brave and grows a tree. All data stays on this device.',
     skills: 'Learns',
     mindset: 'Mindset',
     rounds: 'rounds',

@@ -17,8 +17,14 @@ after about a second. Round ends when all pairs are found.
 - No pair: soft sound only; every 3rd miss: "Try to remember where the pictures are!"
 - No move limit, no timer.
 
-## Difficulty over time
-3 pairs; +1 pair every 2 finished rounds, up to 6 pairs.
+## Levels
+Rounds 1–3 easy, 4–5 medium, then she chooses (see platform spec).
+
+| Level | Content |
+|-------|---------|
+| 🌱 Easy | 3 pairs |
+| 🌿 Medium | 5 pairs |
+| 🌳 Tricky | 6 pairs of pictures that belong together (🐶–🦴, 🐝–🍯, 🌧️–☂️ …) |
 
 ## Acceptance criteria
 - [x] Max. two cards open at a time

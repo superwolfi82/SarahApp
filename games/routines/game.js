@@ -54,9 +54,31 @@ const ROUTINES = [
       { icon: '🍝', de: ['Essen', 'essen wir'], en: ['Eat', 'we eat'] },
     ],
   },
+  {
+    title: { de: 'Pizza backen', en: 'Making pizza' },
+    steps: [
+      { icon: '🫓', de: ['Teig ausrollen', 'rollen wir den Teig aus'], en: ['Roll the dough', 'we roll out the dough'] },
+      { icon: '🍅', de: ['Tomatensoße', 'streichen wir Tomatensoße drauf'], en: ['Tomato sauce', 'we spread tomato sauce'] },
+      { icon: '🧀', de: ['Käse', 'streuen wir Käse drüber'], en: ['Cheese', 'we sprinkle cheese'] },
+      { icon: '🔥', de: ['Backen', 'backen wir die Pizza'], en: ['Bake', 'we bake the pizza'] },
+      { icon: '🍕', de: ['Essen', 'essen wir sie'], en: ['Eat', 'we eat it'] },
+    ],
+  },
+  {
+    title: { de: 'Geburtstagskuchen', en: 'Birthday cake' },
+    steps: [
+      { icon: '🥚', de: ['Eier', 'schlagen wir die Eier auf'], en: ['Eggs', 'we crack the eggs'] },
+      { icon: '🥣', de: ['Rühren', 'rühren wir den Teig'], en: ['Stir', 'we stir the batter'] },
+      { icon: '🔥', de: ['Backen', 'backen wir den Kuchen'], en: ['Bake', 'we bake the cake'] },
+      { icon: '🎂', de: ['Kerzen', 'stecken wir Kerzen drauf'], en: ['Candles', 'we put on the candles'] },
+      { icon: '🥳', de: ['Feiern', 'feiern wir'], en: ['Party', 'we celebrate'] },
+    ],
+  },
 ];
 
 const ROUNDS = 3;
+// Number of steps per level: easy 3, medium 3–4, tricky 4–5.
+const LENGTHS = [[3], [3, 4], [4, 5]];
 
 export default {
   id: 'routines',
@@ -72,8 +94,7 @@ export default {
     en: 'Step by step: big things are done in small steps – like a flower that grows.',
   },
   start(root, ctx) {
-    // Starts with 3-step routines; 4-step routines join after 3 finished rounds.
-    const pool = ctx.plays < 3 ? ROUTINES.filter((r) => r.steps.length === 3) : ROUTINES;
+    const pool = ROUTINES.filter((r) => LENGTHS[ctx.level - 1].includes(r.steps.length));
     const routines = shuffle(pool).slice(0, ROUNDS);
     const label = (s) => ctx.tr(s)[0];
     const phrase = (s) => ctx.tr(s)[1];

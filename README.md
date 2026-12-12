@@ -5,7 +5,8 @@ The collection grows over time and can be shared with other families via a publi
 
 Every game is built around a **growth mindset**: effort is praised instead of talent, mistakes are
 "not yet" moments that teach something, games get a little harder with practice, and every finished
-round grows a flower in the child's garden.
+round grows a flower in the child's garden. After a few rounds she can choose the challenge herself
+(🌱 easy, 🌿 medium, 🌳 tricky) – choosing the tricky one is praised as brave and grows a tree.
 
 | Game | Learns | Mindset |
 |------|--------|---------|
@@ -16,6 +17,8 @@ round grows a flower in the child's garden.
 | 🃏 Memo / Memory | memory, concentration | persistence – it grows with practice |
 | 🔺 Formen / Shapes | shapes and their features | look carefully |
 | 🪥 Tagesablauf / My day | order of daily routines, hygiene | step by step |
+| ➕ Plus & Minus | adding and taking away up to 10 | strategies, asking for help |
+| 🤖 Roboter / Robot | first coding: planning steps, directions | debugging is normal |
 
 <p>
   <img src="docs/screenshots/home-tablet.png" width="48%" alt="Home screen on a tablet">
@@ -24,6 +27,8 @@ round grows a flower in the child's garden.
   <img src="docs/screenshots/celebrate-tablet.png" width="48%" alt="Celebration after a round">
   <img src="docs/screenshots/shapes-tablet.png" width="48%" alt="Shapes game">
   <img src="docs/screenshots/routines-tablet.png" width="48%" alt="My day: putting a routine in order">
+  <img src="docs/screenshots/level-picker-tablet.png" width="48%" alt="Choose the challenge">
+  <img src="docs/screenshots/robot-tablet.png" width="48%" alt="Robot: first coding">
 </p>
 
 ## Run it locally

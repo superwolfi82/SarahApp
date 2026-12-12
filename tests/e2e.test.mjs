@@ -30,11 +30,18 @@ async function openPage(device) {
   return { page, errors, context };
 }
 
-async function playToEnd(page, id) {
-  await page.goto(`${BASE}#/play/${id}`);
+async function playToEnd(page, id, { navigate = true } = {}) {
+  if (navigate) await page.goto(`${BASE}#/play/${id}`);
   for (let step = 0; step < 200; step++) {
     if (await page.locator('.celebrate').isVisible()) return;
-    if (id === 'memory') {
+    if (id === 'robot') {
+      const board = page.locator('.robot-board');
+      const puzzle = await board.getAttribute('data-puzzle');
+      for (const d of await board.getAttribute('data-solution')) await page.locator(`.arrow-btn[data-dir="${d}"]`).click();
+      await page.locator('.go-btn').click();
+      await page.waitForFunction((p) => document.querySelector('.celebrate')
+        || document.querySelector('.robot-board')?.dataset.puzzle !== p, puzzle);
+    } else if (id === 'memory') {
       const closed = page.locator('.card:not(.open)');
       if (await closed.count()) {
         const pair = await closed.first().getAttribute('data-pair');
@@ -76,6 +83,44 @@ for (const device of ['iPad (gen 7)', 'iPhone 13']) {
     await context.close();
   });
 }
+
+test('choose the challenge: every game can be played on the tricky level and grows a tree', async () => {
+  const { page, errors, context } = await openPage('iPad (gen 7)');
+  await page.evaluate((ids) => localStorage.setItem('spielgarten.v1', JSON.stringify({
+    sound: true, flowers: 0, trees: 0, tries: {}, levels: {}, plays: Object.fromEntries(ids.map((id) => [id, 5])),
+  })), GAMES.map((g) => g.id));
+  await page.reload();
+  for (const g of GAMES) {
+    await page.goto(`${BASE}#/play/${g.id}`);
+    await page.locator('.level-btn[data-level="3"]').click();
+    await playToEnd(page, g.id, { navigate: false });
+    await page.getByRole('button', { name: /Start|Home/ }).last().click();
+  }
+  await page.locator('.garden').waitFor();
+  assert.equal(await page.locator('.garden .tree').count(), GAMES.length);
+  // The last choice is remembered and highlighted next time.
+  await page.goto(`${BASE}#/play/${GAMES[0].id}`);
+  assert.equal(await page.locator('.level-btn.last').getAttribute('data-level'), '3');
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
+test('robot: a wrong arrow bumps, is marked and can be removed', async () => {
+  const { page, errors, context } = await openPage('iPad (gen 7)');
+  await page.goto(`${BASE}#/play/robot`);
+  // Walk off the board in a direction the shortest path never uses (so the flower can't be on the way).
+  const solution = await page.locator('.robot-board').getAttribute('data-solution');
+  const away = ['U', 'D', 'L', 'R'].find((d) => !solution.includes(d));
+  for (let i = 0; i < 5; i++) await page.locator(`.arrow-btn[data-dir="${away}"]`).click();
+  await page.locator('.go-btn').click();
+  await page.locator('.chip.bump').waitFor();
+  const before = await page.locator('.chip:not(.empty)').count();
+  await page.locator('.go-btn:not([disabled])').waitFor();
+  await page.locator('.chip.bump').click();
+  assert.equal(await page.locator('.chip:not(.empty)').count(), before - 1);
+  assert.deepEqual(errors, []);
+  await context.close();
+});
 
 test('language switch changes the UI', async () => {
   const { page, context } = await openPage('iPad (gen 7)');

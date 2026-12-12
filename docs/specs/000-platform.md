@@ -21,12 +21,16 @@ It should build **diverse skills** (language, numbers, memory, feelings, everyda
    or shows a strategy (counting together).
 4. **Grows with practice**: difficulty increases with the number of finished rounds (`ctx.plays`).
 5. **Visible growth**: every finished round grows a flower in the garden on the home screen.
+6. **Seek challenges**: after 5 rounds of a game she chooses the level herself (🌱 easy, 🌿 medium,
+   🌳 tricky). Choosing tricky is praised as brave and a tricky round grows a big tree.
 
 ## Functional requirements
 - Home screen with one big tile per game and the garden.
 - Every task is **spoken** (Web Speech API) and shown as text with a 🔊 "listen again" button.
 - Language switch DE/EN (default: device language); sound on/off.
 - Celebration after each round: sticker, effort praise, "again" and "home".
+- Levels: every game supports `ctx.level` 1–3. Rounds 1–3 of a game are easy, rounds 4–5 medium (automatic);
+  from round 6 a level picker appears, remembering and highlighting her last choice per game.
 - Parents area (opens on a 1.2 s long press): what each game teaches, rounds played, reset.
 - Progress stored locally in `localStorage` (`spielgarten.v1`).
 
@@ -54,7 +58,7 @@ export default {
 ```
 
 - `ctx` (from `js/context.js`): `prompt`, `correct`, `wrong`, `attempt`, `finish`, `later`, `say`, `sfx`,
-  `tr`, `t`, `el`, `plays`. Timers created with `ctx.later` stop automatically when the game is left.
+  `tr`, `t`, `el`, `plays`, `level` (1 easy, 2 medium, 3 tricky). Timers created with `ctx.later` stop automatically when the game is left.
 - Modules must not touch the DOM at import time (they are imported by Node unit tests).
 
 ## Quality

@@ -20,8 +20,14 @@ have breakfast, and at the end we brush our teeth." 3 routines per round.
 - Not yet: "Shoes come later. What comes now?" – the card wiggles and stays.
 - Routine complete: praise + the story of the steps.
 
-## Difficulty over time
-Only 3-step routines at first; 4-step routines join after 3 finished rounds.
+## Levels
+Rounds 1–3 easy, 4–5 medium, then she chooses (see platform spec).
+
+| Level | Content |
+|-------|---------|
+| 🌱 Easy | 3-step routines |
+| 🌿 Medium | 3- and 4-step routines |
+| 🌳 Tricky | 4- and 5-step routines (incl. making pizza, birthday cake) |
 
 ## Content (DE / EN)
 Morning, bedtime, washing hands, going outside, a flower grows (links to the growth garden), tidying up.

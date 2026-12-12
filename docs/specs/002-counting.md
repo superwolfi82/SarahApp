@@ -16,8 +16,14 @@ and the same number of dots. Tapping a picture counts it out loud ("one, two, �
 - Right: praise + "There are three!"
 - Not yet: "Let's count together!" – the app counts every picture aloud, one by one, then she tries again.
 
-## Difficulty over time
-Numbers 1–5; 1–8 after 4 finished rounds. Wrong options are close to the right number (±1–2).
+## Levels
+Rounds 1–3 easy, 4–5 medium, then she chooses (see platform spec).
+
+| Level | Content |
+|-------|---------|
+| 🌱 Easy | 1–5 |
+| 🌿 Medium | 1–8 |
+| 🌳 Tricky | 1–12, wrong options mostly only ±1 away |
 
 ## Acceptance criteria
 - [x] Pictures can be counted by tapping

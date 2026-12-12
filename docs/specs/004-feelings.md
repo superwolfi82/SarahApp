@@ -16,8 +16,14 @@ Age: 3+
 - Right: praise + strategy sentence for that feeling.
 - Not yet: "This face is angry. Who is sad?"
 
-## Difficulty over time
-2 faces; 3 faces after 3 finished rounds.
+## Levels
+Rounds 1–3 easy, 4–5 medium, then she chooses (see platform spec).
+
+| Level | Content |
+|-------|---------|
+| 🌱 Easy | 2 faces |
+| 🌿 Medium | 3 faces |
+| 🌳 Tricky | 4 faces and a little situation instead of the word: "Lea has lost her teddy. How does that feel?" |
 
 ## Acceptance criteria
 - [x] Every feeling has a name and a positive strategy in DE and EN

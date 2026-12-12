@@ -3,8 +3,8 @@ import { pick, shuffle } from '../../js/util.js';
 
 const THINGS = ['🍎', '🐞', '⭐', '🐟', '🌸', '🚗', '🍓', '🦆'];
 const NUMBERS = {
-  de: ['eins', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht'],
-  en: ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'],
+  de: ['eins', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn', 'elf', 'zwölf'],
+  en: ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'],
 };
 const ROUNDS = 5;
 
@@ -14,15 +14,15 @@ export default {
   color: '#d6e9ff',
   title: { de: 'Zählen', en: 'Counting' },
   skills: {
-    de: 'Zählen bis 5 (später bis 8), Mengen erfassen, Zahlbilder',
-    en: 'Counting to 5 (later to 8), quantities, number pictures',
+    de: 'Zählen bis 5, 8 oder 12 (je nach Stufe), Mengen erfassen, Zahlbilder',
+    en: 'Counting to 5, 8 or 12 (by level), quantities, number pictures',
   },
   mindset: {
     de: 'Strategie statt Raten: Bei einem Fehler zählen wir gemeinsam Stück für Stück.',
     en: 'Strategy over guessing: after a mistake we count together, one by one.',
   },
   start(root, ctx) {
-    const max = ctx.plays < 4 ? 5 : 8;
+    const max = [5, 8, 12][ctx.level - 1];
     const numberWord = (n) => ctx.tr(NUMBERS)[n - 1];
     const progress = progressDots(ROUNDS);
     const promptEl = ctx.el('div', { class: 'prompt' });
@@ -69,7 +69,7 @@ export default {
 
       const options = new Set([n]);
       while (options.size < 3) {
-        const o = n + pick([-2, -1, 1, 2]);
+        const o = n + pick(ctx.level === 3 ? [-1, 1, -2, 2, 1, -1] : [-2, -1, 1, 2]);
         if (o >= 1 && o <= max) options.add(o);
       }
       answers.replaceChildren(...shuffle([...options]).map((o) => {

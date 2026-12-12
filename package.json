@@ -1,6 +1,6 @@
 {
   "name": "spielgarten",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "description": "Bilingual (DE/EN) learning games for toddlers, built around a growth mindset.",
   "type": "module",

@@ -96,6 +96,23 @@ button {
 .flower { animation: grow 0.6s ease-out both; }
 @keyframes grow { from { transform: scale(0) translateY(20px); } to { transform: none; } }
 
+.tree { font-size: 52px; animation: grow 0.6s ease-out both; }
+
+/* ---------- level picker ---------- */
+.levels { flex: 1; display: flex; gap: clamp(12px, 3vw, 28px); align-items: center; justify-content: center; flex-wrap: wrap; }
+.level-btn {
+  width: clamp(110px, 26vw, 200px); aspect-ratio: 0.85;
+  border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow);
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 8px; padding-bottom: 16px;
+}
+.level-btn.last { box-shadow: 0 0 0 5px var(--accent), var(--shadow); }
+.level-plant { line-height: 1; }
+.level-1 .level-plant { font-size: clamp(40px, 9vw, 60px); }
+.level-2 .level-plant { font-size: clamp(56px, 12vw, 84px); }
+.level-3 .level-plant { font-size: clamp(72px, 16vw, 112px); }
+.level-3 { background: #e3f6dc; }
+.level-name { font-size: clamp(1.1rem, 3vw, 1.5rem); font-weight: 800; }
+
 /* ---------- games: shared ---------- */
 .game-root { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 18px; }
 .prompt {
@@ -168,7 +185,7 @@ button {
 .routine-slots { display: flex; gap: clamp(8px, 2vw, 18px); justify-content: center; flex-wrap: wrap; }
 .slot {
   position: relative;
-  width: clamp(80px, 19vw, 150px); aspect-ratio: 1;
+  width: clamp(58px, 16vw, 140px); aspect-ratio: 1;
   border-radius: 24px; border: 4px dashed #e0cfb6;
   display: grid; place-items: center;
 }
@@ -268,3 +285,73 @@ button {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+/* ---------- robot ---------- */
+.robot-board {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--n, 4), minmax(0, 1fr));
+  gap: 6px;
+  --board: min(88vw, 40vh, 420px);
+  width: var(--board);
+  height: var(--board);
+  aspect-ratio: 1;
+  padding: 8px;
+  border-radius: 22px;
+  background: #d8f0c8;
+  box-shadow: var(--shadow);
+}
+.robot-board.pop { animation: pop 0.6s ease; }
+.robot-cell {
+  display: grid; place-items: center;
+  border-radius: 12px; background: #f4fbef;
+  font-size: clamp(22px, calc(var(--board) / var(--n, 4) * 0.55), 64px);
+  min-height: 0; overflow: hidden;
+}
+.robot { line-height: 1; }
+.robot.hop { animation: pop 0.35s ease; }
+.program { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; min-height: 52px; max-width: 640px; }
+.chip {
+  width: 48px; height: 48px; border-radius: 12px;
+  background: var(--card); box-shadow: var(--shadow); font-size: 26px;
+  display: grid; place-items: center;
+}
+.chip.empty { background: transparent; box-shadow: inset 0 0 0 3px #e6d9c6; }
+.chip.active { box-shadow: 0 0 0 4px #64b5f6; }
+.chip.bump { box-shadow: 0 0 0 4px #ef5350; background: #ffebee; }
+.robot-controls { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.arrow-btn, .go-btn, .hint-btn {
+  min-width: 72px; height: 72px; border-radius: 20px;
+  background: var(--card); box-shadow: var(--shadow); font-size: 36px;
+}
+.go-btn { padding: 0 18px; font-size: 1.5rem; font-weight: 800; background: #c8f2c2; }
+.hint-btn { background: #fff3c4; }
+.arrow-btn:disabled, .go-btn:disabled, .hint-btn:disabled { opacity: 0.5; }
+.flash { animation: flash 1s ease 2; }
+@keyframes flash { 50% { box-shadow: 0 0 0 8px #ffd54f, var(--shadow); transform: scale(1.1); } }
+
+@media (max-width: 520px) {
+  .game-robot .game-root { gap: 10px; }
+  .game-robot .prompt { font-size: 1.15rem; }
+  .game-robot .listen { width: 52px; height: 52px; font-size: 24px; }
+  .arrow-btn, .hint-btn { min-width: 60px; height: 60px; font-size: 30px; }
+  .go-btn { height: 60px; font-size: 1.2rem; }
+  .chip { width: 40px; height: 40px; font-size: 22px; }
+}
+
+/* ---------- plus & minus ---------- */
+.math-scene {
+  position: relative;
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px;
+  max-width: 640px; min-height: 110px;
+}
+.math-item { font-size: clamp(42px, 9vw, 68px); border-radius: 18px; padding: 2px; transition: background 0.2s, transform 0.2s; }
+.math-item.counted { background: #c8f2c2; transform: scale(1.08); }
+.math-item.arrive { animation: arrive 0.7s 1s ease-out both; }
+@keyframes arrive { from { transform: translateY(-80px); opacity: 0; } to { transform: none; opacity: 1; } }
+.math-item.taken { animation: taken 0.6s 1.4s ease forwards; }
+@keyframes taken { to { opacity: 0.15; transform: scale(0.7) translateY(-10px); filter: grayscale(1); } }
+.bird { position: absolute; top: -10px; font-size: 48px; animation: fly 2.4s 0.6s ease-in-out both; pointer-events: none; }
+@keyframes fly { from { left: -10%; opacity: 0; } 30% { opacity: 1; } 60% { left: 60%; } to { left: 110%; opacity: 0; } }
+.show-btn { padding: 18px 26px; border-radius: 999px; background: #fff3c4; box-shadow: var(--shadow); font-size: 1.4rem; font-weight: 800; }
+.equation { font-size: clamp(2.4rem, 9vw, 4rem); font-weight: 900; letter-spacing: 4px; }

@@ -3,6 +3,16 @@
 All notable changes. Versions follow `MAJOR.MINOR.PATCH`:
 a new game = MINOR, a fix = PATCH, a big redesign = MAJOR.
 
+## [0.4.0] – 2026-12-12
+
+### Added
+- **Choose the challenge:** after 5 rounds of a game she picks 🌱 easy, 🌿 medium or 🌳 tricky.
+  Choosing tricky is praised as brave, and a tricky round grows a big tree 🌳 in the garden.
+- **Three levels in every game:** colour shades, counting to 12, animal sounds only, feelings in
+  situations, memory pairs that belong together, shape riddles, 5-step routines (pizza, birthday cake).
+- Game: Plus & Minus (008) – adding and taking away with pictures, up to 10.
+- Game: Robot (009) – first coding with arrow cards, rocks on the tricky level, 💡 hints.
+
 ## [0.3.0] – 2026-12-12
 
 ### Added

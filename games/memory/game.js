@@ -1,6 +1,8 @@
 import { shuffle } from '../../js/util.js';
 
 const PICTURES = ['🐶', '🍓', '🚗', '🌈', '🐠', '🦋', '🍌', '⚽'];
+// Tricky level: two different pictures that belong together.
+const BELONG = [['🐶', '🦴'], ['🐝', '🍯'], ['🐰', '🥕'], ['🐒', '🍌'], ['🌧️', '☂️'], ['⚽', '🥅'], ['🔑', '🔒'], ['🐟', '💧']];
 
 export default {
   id: 'memory',
@@ -12,13 +14,14 @@ export default {
     en: 'Working memory, concentration, patience',
   },
   mindset: {
-    de: 'Ausdauer: Es beginnt mit 3 Paaren und wächst mit jeder Runde – Üben macht stärker.',
-    en: 'Persistence: starts with 3 pairs and grows each round – practice makes you stronger.',
+    de: 'Ausdauer: 3, 5 oder 6 Paare; „knifflig“: Bilder, die zusammengehören (Hund – Knochen). Üben macht stärker.',
+    en: 'Persistence: 3, 5 or 6 pairs; tricky: pictures that belong together (dog – bone). Practice makes you stronger.',
   },
   start(root, ctx) {
-    // Difficulty grows with practice: 3 pairs, +1 every 2 finished rounds, max 6.
-    const pairs = Math.min(6, 3 + Math.floor(ctx.plays / 2));
-    const cards = shuffle(shuffle(PICTURES).slice(0, pairs).flatMap((p) => [p, p]));
+    // Easy 3 pairs, medium 5, tricky 6 pairs of pictures that belong together.
+    const pairs = [3, 5, 6][ctx.level - 1];
+    const sets = ctx.level === 3 ? BELONG : PICTURES.map((p) => [p, p]);
+    const cards = shuffle(shuffle(sets).slice(0, pairs).flatMap(([a, b], i) => [{ pic: a, pair: i }, { pic: b, pair: i }]));
     const promptEl = ctx.el('div', { class: 'prompt' });
     const grid = ctx.el('div', { class: `memory-grid pairs-${pairs}` });
     root.append(promptEl, grid);
@@ -27,10 +30,10 @@ export default {
     let matched = 0;
     let misses = 0;
 
-    const nodes = cards.map((pic) => {
+    const nodes = cards.map(({ pic, pair }) => {
       const card = ctx.el('button', {
         class: 'card',
-        'data-pair': pic,
+        'data-pair': pair,
         'aria-label': '?',
         onclick: () => flip(card),
       }, ctx.el('span', { class: 'card-inner' },
@@ -64,6 +67,8 @@ export default {
       }
     }
 
-    ctx.prompt(promptEl, ctx.tr({ de: 'Finde die Paare!', en: 'Find the pairs!' }));
+    ctx.prompt(promptEl, ctx.level === 3
+      ? ctx.tr({ de: 'Finde, was zusammengehört!', en: 'Find what belongs together!' })
+      : ctx.tr({ de: 'Finde die Paare!', en: 'Find the pairs!' }));
   },
 };

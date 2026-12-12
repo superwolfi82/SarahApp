@@ -16,14 +16,14 @@ const SVG = {
   heart: '<path d="M50 90 C12 62 2 38 18 20 C32 6 46 14 50 26 C54 14 68 6 82 20 C98 38 88 62 50 90 Z"/>',
 };
 
-// [name with article, short description]
+// [name with article, short description, riddle for the tricky level]
 const SHAPES = [
-  { id: 'circle', easy: true, de: ['der Kreis', 'Ein Kreis ist rund und hat keine Ecken.'], en: ['the circle', 'A circle is round and has no corners.'] },
-  { id: 'square', easy: true, de: ['das Quadrat', 'Ein Quadrat hat vier gleich lange Seiten.'], en: ['the square', 'A square has four sides that are all the same.'] },
-  { id: 'triangle', easy: true, de: ['das Dreieck', 'Ein Dreieck hat drei Ecken.'], en: ['the triangle', 'A triangle has three corners.'] },
-  { id: 'star', de: ['der Stern', 'Ein Stern hat fünf Zacken.'], en: ['the star', 'A star has five points.'] },
-  { id: 'heart', de: ['das Herz', 'Ein Herz zeigt: Ich hab dich lieb.'], en: ['the heart', 'A heart means: I love you.'] },
-  { id: 'rectangle', de: ['das Rechteck', 'Ein Rechteck ist lang wie eine Tür.'], en: ['the rectangle', 'A rectangle is long, like a door.'] },
+  { id: 'circle', easy: true, de: ['der Kreis', 'Ein Kreis ist rund und hat keine Ecken.', 'Welche Form ist rund und hat keine Ecken?'], en: ['the circle', 'A circle is round and has no corners.', 'Which shape is round and has no corners?'] },
+  { id: 'square', easy: true, de: ['das Quadrat', 'Ein Quadrat hat vier gleich lange Seiten.', 'Welche Form hat vier gleich lange Seiten?'], en: ['the square', 'A square has four sides that are all the same.', 'Which shape has four sides that are all the same?'] },
+  { id: 'triangle', easy: true, de: ['das Dreieck', 'Ein Dreieck hat drei Ecken.', 'Welche Form hat drei Ecken?'], en: ['the triangle', 'A triangle has three corners.', 'Which shape has three corners?'] },
+  { id: 'star', de: ['der Stern', 'Ein Stern hat fünf Zacken.', 'Welche Form hat fünf Zacken?'], en: ['the star', 'A star has five points.', 'Which shape has five points?'] },
+  { id: 'heart', de: ['das Herz', 'Ein Herz zeigt: Ich hab dich lieb.', 'Welche Form sagt: Ich hab dich lieb?'], en: ['the heart', 'A heart means: I love you.', 'Which shape says: I love you?'] },
+  { id: 'rectangle', de: ['das Rechteck', 'Ein Rechteck ist lang wie eine Tür.', 'Welche Form ist lang wie eine Tür und hat vier Ecken?'], en: ['the rectangle', 'A rectangle is long, like a door.', 'Which shape is long like a door and has four corners?'] },
 ];
 
 const COLORS = ['#e53935', '#1e88e5', '#fdd835', '#43a047', '#fb8c00', '#8e24aa', '#ec407a'];
@@ -42,7 +42,7 @@ export default {
     en: 'Look carefully: colours change, the shape stays – features instead of guessing.',
   },
   start(root, ctx) {
-    const pool = ctx.plays < 3 ? SHAPES.filter((s) => s.easy) : SHAPES;
+    const pool = ctx.level === 1 ? SHAPES.filter((s) => s.easy) : SHAPES;
     const name = (s) => ctx.tr(s)[0];
     let palette = [];
     const nextColor = () => {
@@ -51,16 +51,17 @@ export default {
     };
     choiceGame(root, ctx, {
       pool,
-      options: ctx.plays < 3 ? 3 : 4,
-      prompt: (s) => ctx.tr({ de: `Wo ist ${name(s)}?`, en: `Where is ${name(s)}?` }),
+      options: ctx.level === 1 ? 3 : 4,
+      // Tricky: the shape is described by its features, not named.
+      prompt: (s) => (ctx.level === 3 ? ctx.tr(s)[2] : ctx.tr({ de: `Wo ist ${name(s)}?`, en: `Where is ${name(s)}?` })),
       render: (s) => ctx.el('span', {
         class: 'shape',
         innerHTML: `<svg viewBox="0 0 100 100" fill="${nextColor()}" aria-hidden="true">${SVG[s.id]}</svg>`,
       }),
-      onCorrect: (s) => ctx.tr(s)[1],
+      onCorrect: (s) => (ctx.level === 3 ? ctx.tr({ de: `Das ist ${name(s)}.`, en: `That is ${name(s)}.` }) : ctx.tr(s)[1]),
       onWrong: (s, target) => ctx.tr({
-        de: `Das ist ${name(s)}. Wo ist ${name(target)}?`,
-        en: `That is ${name(s)}. Where is ${name(target)}?`,
+        de: `Das ist ${name(s)}. ${ctx.level === 3 ? ctx.tr(target)[2] : `Wo ist ${name(target)}?`}`,
+        en: `That is ${name(s)}. ${ctx.level === 3 ? ctx.tr(target)[2] : `Where is ${name(target)}?`}`,
       }),
       nextDelay: 3200,
     });

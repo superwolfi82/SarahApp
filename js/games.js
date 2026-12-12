@@ -7,5 +7,7 @@ import feelings from '../games/feelings/game.js';
 import memory from '../games/memory/game.js';
 import shapes from '../games/shapes/game.js';
 import routines from '../games/routines/game.js';
+import robot from '../games/robot/game.js';
+import math from '../games/math/game.js';
 
-export const GAMES = [colors, counting, animals, feelings, memory, shapes, routines];
+export const GAMES = [colors, counting, animals, feelings, memory, shapes, routines, math, robot];

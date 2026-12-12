@@ -11,6 +11,7 @@ const app = document.getElementById('app');
 const topbar = document.getElementById('topbar');
 const overlay = document.getElementById('overlay');
 const FLOWERS = ['🌷', '🌻', '🌼', '🌸', '🌹', '🌺', '💐', '🌿'];
+const CHOICE_AFTER = 5; // rounds of a game before she may choose the level herself
 const STICKERS = ['🦄', '🐻', '🦋', '🐢', '🚀', '🌈', '🐳', '🦊', '🐝', '🍓', '⭐', '🐞'];
 
 let activeCtx = null;
@@ -89,8 +90,12 @@ function parentsButton() {
 
 function garden() {
   const n = store.get('flowers');
-  const shown = Math.min(n, 40);
-  const flowers = Array.from({ length: shown }, (_, i) => el('span', { class: 'flower' }, FLOWERS[i % FLOWERS.length]));
+  const trees = Math.min(store.get('trees') || 0, n, 20);
+  const shown = Math.min(n - trees, 40);
+  const flowers = [
+    ...Array.from({ length: trees }, () => el('span', { class: 'tree' }, '🌳')),
+    ...Array.from({ length: shown }, (_, i) => el('span', { class: 'flower' }, FLOWERS[i % FLOWERS.length])),
+  ];
   return el('section', { class: 'garden', 'aria-label': t('garden') },
     el('div', { class: 'garden-title' }, `${t('garden')} · ${n} 🌱`),
     el('div', { class: 'garden-bed' }, n ? flowers : el('span', { class: 'garden-empty' }, t('gardenEmpty'))),
@@ -114,8 +119,38 @@ function renderGame(game) {
   app.className = `app game game-${game.id}`;
   const root = el('div', { class: 'game-root' });
   app.replaceChildren(root);
-  activeCtx = createContext(game, { onFinish: () => celebrate(game) });
+  const plays = store.plays(game.id);
+  const auto = plays < 3 ? 1 : 2;
+  if (plays < CHOICE_AFTER) return startGame(game, root, auto);
+  levelPicker(root, game, store.chosenLevel(game.id) ?? auto);
+}
+
+function startGame(game, root, level) {
+  root.replaceChildren();
+  activeCtx = createContext(game, { level, onFinish: (result) => celebrate(game, result) });
   game.start(root, activeCtx);
+}
+
+/** "Choose the challenge": choosing the tricky level is praised on its own. */
+function levelPicker(root, game, preselected) {
+  const plants = ['🌱', '🌿', '🌳'];
+  root.append(
+    el('div', { class: 'prompt' },
+      el('button', { class: 'listen', 'aria-label': t('listen'), onclick: () => say(t('chooseLevel')) }, '🔊'),
+      el('span', { class: 'prompt-text' }, t('chooseLevel'))),
+    el('div', { class: 'levels' }, t('levels').map((name, i) => el('button', {
+      class: `level-btn level-${i + 1}${preselected === i + 1 ? ' last' : ''}`,
+      'data-level': i + 1,
+      onclick: () => {
+        const level = i + 1;
+        store.chooseLevel(game.id, level);
+        sfx.tap();
+        if (level === 3) say(t('trickyBrave'));
+        startGame(game, root, level);
+      },
+    }, el('span', { class: 'level-plant' }, plants[i]), el('span', { class: 'level-name' }, name)))),
+  );
+  say(t('chooseLevel'));
 }
 
 function renderParents() {
@@ -139,10 +174,10 @@ function renderParents() {
 
 // ---------- celebration after a round ----------
 
-function celebrate(game) {
+function celebrate(game, { level } = {}) {
   sfx.win();
   const message = pick(t('effortPraise'));
-  say(`${t('done')} ${message}`);
+  say(`${t('done')} ${message} ${level === 3 ? t('newTree') : ''}`.trim());
   const burst = Array.from({ length: 14 }, (_, i) => el('span', {
     class: 'burst',
     style: { '--a': `${(360 / 14) * i}deg`, '--d': `${(i % 3) * 0.08}s` },
@@ -152,7 +187,7 @@ function celebrate(game) {
     el('div', { class: 'sticker' }, pick(STICKERS)),
     el('h2', {}, t('done')),
     el('p', {}, message),
-    el('p', { class: 'new-flower' }, `🌱 ${t('newFlower')}`),
+    el('p', { class: 'new-flower' }, level === 3 ? `🌳 ${t('newTree')}` : `🌱 ${t('newFlower')}`),
     el('div', { class: 'celebrate-actions' },
       el('button', { class: 'big-btn again', onclick: route }, `🔁 ${t('again')}`),
       el('button', { class: 'big-btn', onclick: () => go('#/') }, `🏠 ${t('home')}`),

@@ -22,24 +22,32 @@ export default {
   title: { de: 'Tiere', en: 'Animals' },
   skills: { de: 'Tiere und ihre Laute kennen, Wortschatz', en: 'Animals and their sounds, vocabulary' },
   mindset: {
-    de: 'Neugier: Jedes angetippte Tier wird benannt – auch die „falschen“.',
-    en: 'Curiosity: every tapped animal is named – even the "wrong" ones.',
+    de: 'Neugier: Jedes angetippte Tier wird benannt – auch die „falschen“. Stufe „knifflig“: nur der Laut.',
+    en: 'Curiosity: every tapped animal is named – even the "wrong" ones. Tricky level: only the sound.',
   },
   start(root, ctx) {
     const [name, sound] = [(a) => ctx.tr(a)[0], (a) => ctx.tr(a)[1]];
     choiceGame(root, ctx, {
       pool: ANIMALS,
-      options: ctx.plays < 3 ? 3 : 4,
-      prompt: (a) => ctx.tr({ de: `Wo ist ${name(a)}?`, en: `Where is ${name(a)}?` }),
+      options: ctx.level === 1 ? 3 : 4,
+      // Tricky: only the sound is given – she has to know which animal makes it.
+      prompt: (a) => (ctx.level === 3
+        ? ctx.tr({ de: `Wer macht ${sound(a)}?`, en: `Who says ${sound(a)}?` })
+        : ctx.tr({ de: `Wo ist ${name(a)}?`, en: `Where is ${name(a)}?` })),
       render: (a) => ctx.el('span', { class: 'emoji' }, a.icon),
       onCorrect: (a) => ctx.tr({
         de: `${cap(name(a))} macht ${sound(a)}!`,
         en: `${cap(name(a))} says ${sound(a)}!`,
       }),
-      onWrong: (a, target) => ctx.tr({
-        de: `Das ist ${name(a)}. Wo ist ${name(target)}?`,
-        en: `That is ${name(a)}. Where is ${name(target)}?`,
-      }),
+      onWrong: (a, target) => (ctx.level === 3
+        ? ctx.tr({
+          de: `${cap(name(a))} macht ${sound(a)}. Wer macht ${sound(target)}?`,
+          en: `${cap(name(a))} says ${sound(a)}. Who says ${sound(target)}?`,
+        })
+        : ctx.tr({
+          de: `Das ist ${name(a)}. Wo ist ${name(target)}?`,
+          en: `That is ${name(a)}. Where is ${name(target)}?`,
+        })),
       nextDelay: 2600,
     });
   },

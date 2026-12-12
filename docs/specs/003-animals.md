@@ -15,8 +15,14 @@ Age: 2½+
 - Right: praise + animal sound sentence.
 - Not yet: "That is the pig. Where is the cow?"
 
-## Difficulty over time
-3 animals; 4 after 3 finished rounds.
+## Levels
+Rounds 1–3 easy, 4–5 medium, then she chooses (see platform spec).
+
+| Level | Content |
+|-------|---------|
+| 🌱 Easy | "Where is the cow?", 3 animals |
+| 🌿 Medium | same, 4 animals |
+| 🌳 Tricky | sound only: "Who says moo?", 4 animals |
 
 ## Acceptance criteria
 - [x] Every animal has name + sound in DE and EN

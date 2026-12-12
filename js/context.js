@@ -11,7 +11,7 @@ const SPEED = new URLSearchParams(globalThis.location?.search).has('fast') ? 0.0
  * The API every game receives in start(root, ctx).
  * Games use it for feedback so that all games praise and encourage the same way.
  */
-export function createContext(game, { onFinish }) {
+export function createContext(game, { onFinish, level = 1 }) {
   const timers = new Set();
   let tries = 0;
   let finished = false;
@@ -31,6 +31,8 @@ export function createContext(game, { onFinish }) {
     el,
     /** How many rounds of this game were finished before (for growing difficulty). */
     plays: store.plays(game.id),
+    /** Difficulty of this round: 1 easy, 2 medium, 3 tricky. Games must support all three. */
+    level,
 
     /** setTimeout that is cancelled automatically when the game is left. */
     later(fn, ms) {
@@ -71,8 +73,8 @@ export function createContext(game, { onFinish }) {
     finish() {
       if (finished) return;
       finished = true;
-      store.recordRound(game.id, tries);
-      onFinish({ tries });
+      store.recordRound(game.id, tries, level);
+      onFinish({ tries, level });
     },
 
     /** Called by the app when the game is left. */

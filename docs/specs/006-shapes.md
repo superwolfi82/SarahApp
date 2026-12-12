@@ -17,8 +17,14 @@ Shapes in different random colours. "Where is the triangle?" – she taps it. 5 
 - Right: praise + one feature sentence ("A triangle has three corners.").
 - Not yet: "That is the circle. Where is the triangle?"
 
-## Difficulty over time
-Circle, square, triangle with 3 options; after 3 finished rounds all 6 shapes with 4 options.
+## Levels
+Rounds 1–3 easy, 4–5 medium, then she chooses (see platform spec).
+
+| Level | Content |
+|-------|---------|
+| 🌱 Easy | circle, square, triangle; 3 options |
+| 🌿 Medium | all 6 shapes, 4 options |
+| 🌳 Tricky | riddles by feature: "Which shape has three corners?" |
 
 ## Content (DE / EN)
 der Kreis / circle, das Quadrat / square, das Dreieck / triangle, der Stern / star, das Herz / heart,

@@ -6,6 +6,8 @@ import { GAMES } from '../js/games.js';
 import { STRINGS, LANGS } from '../js/i18n.js';
 import { VERSION } from '../js/version.js';
 import { shuffle, sampleWith } from '../js/util.js';
+import { makePuzzle, shortestPath } from '../games/robot/game.js';
+import { makeTask, result } from '../games/math/game.js';
 
 const root = new URL('..', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
@@ -84,4 +86,29 @@ test('helpers: shuffle keeps items, sampleWith includes the target', () => {
 test('no game module needs the DOM at import time', () => {
   // Importing above already succeeded in Node, which has no DOM. This test documents the rule.
   assert.ok(existsSync(new URL('js/games.js', root)));
+});
+
+test('robot: every generated puzzle is solvable with the expected number of steps', () => {
+  const levels = [{ size: 4, rocks: 0, min: 2, max: 3 }, { size: 5, rocks: 0, min: 4, max: 5 }, { size: 5, rocks: 5, min: 5, max: 8 }];
+  for (const cfg of levels) {
+    for (let i = 0; i < 100; i++) {
+      const p = makePuzzle(cfg);
+      assert.ok(p.path.length >= cfg.min && p.path.length <= cfg.max);
+      assert.equal(p.rocks.size, cfg.rocks);
+      assert.deepEqual(shortestPath(p.size, p.rocks, p.start, p.goal), p.path);
+    }
+  }
+});
+
+test('plus & minus: results stay between 0 and 10, easy level only adds up to 5', () => {
+  for (const level of [1, 2, 3]) {
+    for (let i = 0; i < 300; i++) {
+      const t = makeTask(level);
+      const r = result(t);
+      assert.ok(r >= 0 && r <= 10, JSON.stringify(t));
+      assert.ok(t.a >= 1 && t.b >= 1, JSON.stringify(t));
+      if (level === 1) assert.ok(t.op === 'plus' && r <= 5, JSON.stringify(t));
+      if (t.op === 'minus') assert.ok(r >= 1, JSON.stringify(t));
+    }
+  }
 });

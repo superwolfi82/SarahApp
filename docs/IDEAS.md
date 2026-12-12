@@ -22,16 +22,16 @@ All ideas for future games, grouped by skill area. When we want to build one, it
 | Skill area | Games so far | Ideas waiting |
 |------------|--------------|---------------|
 | 🗣️ Language & listening | Animals | 5 |
-| 🔢 Numbers, shapes & logic | Counting, Shapes | 5 |
+| 🔢 Numbers, shapes & logic | Counting, Shapes, Plus & Minus | 5 |
 | 🌍 World around us | Animals | 4 |
 | ❤️ Feelings & getting along | Feelings | 4 |
 | 🪥 Body, health & habits | My day | 4 |
 | 🎨 Creativity & music | – | 3 |
 | 🧠 Memory & attention | Memory | 3 |
-| 🌱 Growth mindset (across all games) | garden, effort praise | 4 |
-| 🚀 Bigger challenges (4½–7+) | – | 13 |
+| 🌱 Growth mindset (across all games) | garden, effort praise, choose the challenge | 3 |
+| 🚀 Bigger challenges (4½–7+) | Robot, Plus & Minus | 11 |
 
-**Gaps:** creativity & music and bigger challenges have no game yet; feelings and habits have the most
+**Gaps:** creativity & music has no game yet; feelings and habits have the most
 behaviour value. For a balanced mix, alternate between an easy area game and a 🚀 challenge.
 
 ---
@@ -194,7 +194,7 @@ behaviour value. For a balanced mix, alternate between an easy area game and a �
 Harder games for when the basics are easy. They take longer, need planning and allow real mistakes –
 which is exactly where growth mindset matters most: *"This is hard – that's how your brain grows."*
 
-### I-32 Robot path – first coding / Roboter-Weg · ⭐ · L · 4½+
+### I-32 Robot path – first coding / Roboter-Weg · ✅ [Robot](specs/009-robot.md) · L · 4½+
 - **Learns:** planning a sequence of steps, directions (forward, left, right), computational thinking
 - **Mindset:** debugging is normal – "the robot went the wrong way, let's find the step to fix"
 - **Sketch:** a grid with a robot 🤖 and a flower 🌷. She lays arrow cards, presses ▶️, the robot walks.
@@ -215,7 +215,7 @@ which is exactly where growth mindset matters most: *"This is hard – that's ho
 - **Learns:** planning several moves ahead (Tower of Hanoi with 2 → 3 → 4 discs)
 - **Mindset:** "fewer moves next time" – compares with her own last try, never with others
 
-### I-36 Plus & minus with pictures / Rechnen mit Bildern · ⭐ · M · 4½+
+### I-36 Plus & minus with pictures / Rechnen mit Bildern · ✅ [Plus & Minus](specs/008-math.md) · M · 4½+
 - **Learns:** adding and taking away up to 10 (3 apples + 2 apples), then number sentences
 - **Mindset:** strategies – counting on with fingers, the pictures help when it's hard
 - **Sketch:** a basket gets apples, a bird takes some away – "How many are left?" Builds on *Counting*.
@@ -260,19 +260,22 @@ which is exactly where growth mindset matters most: *"This is hard – that's ho
 
 ## 🪜 Harder levels for existing games
 
-Instead of only new games, the existing ones can grow with her (difficulty already rises with `ctx.plays`):
+✅ Since 0.4.0 every game has three levels (🌱 easy, 🌿 medium, 🌳 tricky) – see each spec.
+Ideas for even more challenge later:
 
-| Game | Next challenge level |
-|------|---------------------|
-| 🎈 Colours | light/dark shades (light blue, dark green), colour names spoken in the other language |
-| 🔢 Counting | up to 20, counting in twos, "show me 7 with your fingers", numbers without pictures |
-| 🐮 Animals | sound only, no name: "Who says *moo*?"; baby animals (calf, lamb, chick) |
-| 😊 Feelings | mixed feelings and situations ("happy *and* a bit scared on the first school day") |
-| 🃏 Memory | 8–10 pairs, pairs that only *belong together* (🐶–🦴, 🐝–🍯) instead of identical pictures |
-| 🔺 Shapes | 3-D shapes (ball, cube, cone), counting corners and sides |
-| 🪥 My day | 5–6 steps, find the *one wrong step* in a routine |
+| Game | Built (🌳 tricky) | Possible next step |
+|------|-------------------|--------------------|
+| 🎈 Colours | light/dark shades | colour names spoken in the other language |
+| 🔢 Counting | up to 12 | up to 20, counting in twos, "show me 7 with your fingers" |
+| 🐮 Animals | sound only | baby animals (calf, lamb, chick) |
+| 😊 Feelings | situations | mixed feelings ("happy *and* a bit scared on the first school day") |
+| 🃏 Memory | pairs that belong together | 8–10 pairs |
+| 🔺 Shapes | riddles by feature | 3-D shapes (ball, cube, cone) |
+| 🪥 My day | 5-step routines | find the *one wrong step* in a routine |
+| ➕ Plus & Minus | numbers first, pictures on request | up to 20, missing number (3 + ? = 5) |
+| 🤖 Robot | rocks, up to 8 steps | loops ("repeat 3×"), collect items on the way |
 
-### I-45 "Choose the challenge" / Wähle die Herausforderung · ⭐ · M (platform)
+### I-45 "Choose the challenge" / Wähle die Herausforderung · ✅ (platform, 0.4.0) · M
 - **What:** before a round she can pick 🌱 easy, 🌿 medium or 🌳 tricky. Choosing the tricky one is praised
   on its own ("You chose the hard one – that's brave!"), and tricky rounds grow a bigger plant in the garden.
 - **Mindset:** *seeking* challenges is the core of a growth mindset – not avoiding them.
@@ -307,6 +310,9 @@ Instead of only new games, the existing ones can grow with her (difficulty alrea
 | Memory | 🃏 Memory | [005](specs/005-memory.md) |
 | Shapes | 🔺 Shapes | [006](specs/006-shapes.md) |
 | Daily routines | 🪥 My day | [007](specs/007-routines.md) |
+| I-36 Plus & minus | ➕ Plus & Minus | [008](specs/008-math.md) |
+| I-32 Robot path | 🤖 Robot | [009](specs/009-robot.md) |
+| I-45 Choose the challenge | platform (all games) | [000](specs/000-platform.md) |
 
 ---
 
