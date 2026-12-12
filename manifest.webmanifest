@@ -1,0 +1,10 @@
+{
+  "name": "Spielgarten",
+  "short_name": "Spielgarten",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fff3c9",
+  "theme_color": "#fff3c9",
+  "icons": [{ "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

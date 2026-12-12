@@ -1,0 +1,16 @@
+{
+  "name": "spielgarten",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Bilingual (DE/EN) learning games for toddlers, built around a growth mindset.",
+  "type": "module",
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "test": "node --test --test-concurrency=1 tests/*.test.mjs",
+    "test:unit": "node --test tests/unit.test.mjs",
+    "test:e2e": "node --test tests/e2e.test.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

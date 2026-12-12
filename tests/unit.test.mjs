@@ -1,0 +1,76 @@
+// Fast checks that need no browser: registry, translations, specs, versioning.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { GAMES } from '../js/games.js';
+import { STRINGS, LANGS } from '../js/i18n.js';
+import { VERSION } from '../js/version.js';
+import { shuffle, sampleWith } from '../js/util.js';
+
+const root = new URL('..', import.meta.url);
+const read = (p) => readFileSync(new URL(p, root), 'utf8');
+
+test('every game follows the game contract', () => {
+  const ids = new Set();
+  for (const g of GAMES) {
+    assert.match(g.id, /^[a-z][a-z0-9-]*$/, `bad id ${g.id}`);
+    assert.ok(!ids.has(g.id), `duplicate id ${g.id}`);
+    ids.add(g.id);
+    assert.ok(g.icon, `${g.id}: icon`);
+    assert.ok(g.color, `${g.id}: color`);
+    assert.equal(typeof g.start, 'function', `${g.id}: start()`);
+    for (const field of ['title', 'skills', 'mindset']) {
+      for (const lang of LANGS) assert.ok(g[field]?.[lang], `${g.id}: ${field}.${lang} missing`);
+    }
+  }
+});
+
+test('every game has a spec and every spec has a game folder', () => {
+  const specs = readdirSync(new URL('docs/specs/', root)).filter((f) => /^\d{3}-.+\.md$/.test(f) && !f.startsWith('000'));
+  for (const g of GAMES) {
+    const spec = specs.find((f) => f.slice(4, -3) === g.id);
+    assert.ok(spec, `docs/specs/NNN-${g.id}.md missing`);
+    assert.match(read(`docs/specs/${spec}`), /Status:\s*(Approved|Released)/, `${spec} must be Approved or Released`);
+  }
+  for (const f of specs) {
+    const id = f.slice(4, -3);
+    const status = read(`docs/specs/${f}`).match(/Status:\s*(\w+)/)?.[1];
+    if (status === 'Released') assert.ok(GAMES.some((g) => g.id === id), `${f} is Released but not registered in js/games.js`);
+  }
+});
+
+test('all game folders are registered', () => {
+  const folders = readdirSync(new URL('games/', root), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
+  for (const f of folders) assert.ok(GAMES.some((g) => g.id === f), `games/${f} is not registered in js/games.js`);
+});
+
+test('German and English UI strings match', () => {
+  const [a, b] = LANGS.map((l) => STRINGS[l]);
+  assert.deepEqual(Object.keys(a).sort(), Object.keys(b).sort());
+  for (const k of Object.keys(a)) {
+    assert.equal(Array.isArray(a[k]), Array.isArray(b[k]), `${k}: one is a list, one is not`);
+    if (Array.isArray(a[k])) assert.ok(a[k].length && b[k].length, `${k}: empty list`);
+  }
+});
+
+test('version is the same in package.json, js/version.js and CHANGELOG.md', () => {
+  assert.equal(JSON.parse(read('package.json')).version, VERSION);
+  const top = read('CHANGELOG.md').match(/^## \[?(\d+\.\d+\.\d+)/m)?.[1];
+  assert.equal(top, VERSION, 'newest CHANGELOG entry must match the version');
+});
+
+test('helpers: shuffle keeps items, sampleWith includes the target', () => {
+  const list = [1, 2, 3, 4, 5, 6];
+  assert.deepEqual(shuffle(list).sort(), list);
+  for (let i = 0; i < 50; i++) {
+    const s = sampleWith(list, 4, 3);
+    assert.equal(s.length, 3);
+    assert.ok(s.includes(4));
+    assert.equal(new Set(s).size, 3);
+  }
+});
+
+test('no game module needs the DOM at import time', () => {
+  // Importing above already succeeded in Node, which has no DOM. This test documents the rule.
+  assert.ok(existsSync(new URL('js/games.js', root)));
+});
