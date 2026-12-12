@@ -22,17 +22,17 @@ All ideas for future games, grouped by skill area. When we want to build one, it
 | Skill area | Games so far | Ideas waiting |
 |------------|--------------|---------------|
 | 🗣️ Language & listening | Animals | 5 |
-| 🔢 Numbers, shapes & logic | Counting, Shapes, Plus & Minus, Dino puzzle | 5 |
-| 🌍 World around us | Animals | 4 |
-| ❤️ Feelings & getting along | Feelings | 4 |
-| 🪥 Body, health & habits | My day | 4 |
-| 🎨 Creativity & music | – | 3 |
+| 🔢 Numbers, shapes & logic | Counting, Shapes, Patterns, Plus & Minus, Puzzle | 4 |
+| 🌍 World around us | Animals, Weather & clothes | 3 |
+| ❤️ Feelings & getting along | Feelings, Calm breathing | 3 |
+| 🪥 Body, health & habits | My day, Brushing teeth | 3 |
+| 🎨 Creativity & music | Animal orchestra | 2 |
 | 🧠 Memory & attention | Memory | 3 |
 | 🌱 Growth mindset (across all games) | garden, effort praise, choose the challenge | 3 |
 | 🚀 Bigger challenges (4½–7+) | Robot, Plus & Minus | 11 |
 
-**Gaps:** creativity & music has no game yet; feelings and habits have the most
-behaviour value. For a balanced mix, alternate between an easy area game and a 🚀 challenge.
+**Gaps:** every area now has at least one game; language & listening and memory have the fewest.
+Feelings and habits have the most behaviour value. For a balanced mix, alternate between an easy area game and a 🚀 challenge.
 
 ---
 
@@ -67,7 +67,7 @@ behaviour value. For a balanced mix, alternate between an easy area game and a �
 
 ## 🔢 Numbers, shapes & logic
 
-### I-06 Patterns / Muster · ⭐ · S · 3½+
+### I-06 Patterns / Muster · ✅ · S · 3½+
 - **Learns:** continuing a pattern 🔴🔵🔴🔵❓ – early maths logic
 - **Mindset:** "I can figure it out" – a wrong guess shows the pattern again, slowly
 - **Sketch:** a row with a gap at the end, 3 options. Later ABB and ABC patterns.
@@ -98,7 +98,7 @@ behaviour value. For a balanced mix, alternate between an easy area game and a �
 
 ## 🌍 World around us
 
-### I-11 Weather & clothes / Wetter & Kleidung · ⭐ · S · 3+
+### I-11 Weather & clothes / Wetter & Kleidung · ✅ · S · 3+
 - **Learns:** weather words, what to wear when (rain → boots, sun → hat)
 - **Mindset:** taking care of yourself
 - **Sketch:** a weather picture (🌧️) – "What do we wear?" ☂️ 🩱 🧤
@@ -119,7 +119,7 @@ behaviour value. For a balanced mix, alternate between an easy area game and a �
 
 ## ❤️ Feelings & getting along
 
-### I-15 Calm-down breathing / Ruhig atmen · ⭐ · M · 3+
+### I-15 Calm-down breathing / Ruhig atmen · ✅ · M · 3+
 - **Learns:** a breathing technique for big feelings (self-regulation)
 - **Mindset:** "I can calm myself down"
 - **Sketch:** a balloon grows while breathing in (4 s) and shrinks while breathing out; "blow out the candles"
@@ -141,7 +141,7 @@ behaviour value. For a balanced mix, alternate between an easy area game and a �
 
 ## 🪥 Body, health & habits
 
-### I-19 Tooth-brushing timer / Zähneputz-Uhr · ⭐ · M · 2½+
+### I-19 Tooth-brushing timer / Zähneputz-Uhr · ✅ · M · 2½+
 - **Learns:** brushing for 2 minutes, all areas (top, bottom, left, right)
 - **Mindset:** routines, persistence
 - **Sketch:** used *while* brushing: a tooth gets cleaner, a song plays, every 30 s "now the other side".
@@ -163,7 +163,7 @@ behaviour value. For a balanced mix, alternate between an easy area game and a �
 
 ## 🎨 Creativity & music
 
-### I-23 Animal orchestra / Tier-Orchester · ⭐ · M · 2½+
+### I-23 Animal orchestra / Tier-Orchester · ✅ · M · 2½+
 - **Learns:** rhythm, listening, cause and effect
 - **Mindset:** creativity – there is no wrong music
 - **Sketch:** animals that play a note or sound when tapped; record a short tune and play it back.
@@ -317,7 +317,12 @@ Ideas for even more challenge later:
 | Daily routines | 🪥 My day | [007](specs/007-routines.md) |
 | I-36 Plus & minus | ➕ Plus & Minus | [008](specs/008-math.md) |
 | I-32 Robot path | 🤖 Robot | [009](specs/009-robot.md) |
-| I-46 Dino puzzle | 🦕 Dino puzzle | [010](specs/010-puzzle.md) |
+| I-46 Dino puzzle (+ ocean, space, farm; up to 48 pieces) | 🧩 Puzzle | [010](specs/010-puzzle.md) |
+| I-06 Patterns | 🔁 Patterns | [011](specs/011-patterns.md) |
+| I-11 Weather & clothes | 🌦️ Weather & clothes | [012](specs/012-weather.md) |
+| I-15 Calm-down breathing | 🌬️ Calm breathing | [013](specs/013-breathe.md) |
+| I-19 Tooth-brushing timer | 🦷 Brushing teeth | [014](specs/014-teeth.md) |
+| I-23 Animal orchestra | 🎵 Animal orchestra | [015](specs/015-orchestra.md) |
 | I-45 Choose the challenge | platform (all games) | [000](specs/000-platform.md) |
 
 ---

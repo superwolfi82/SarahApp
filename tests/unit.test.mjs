@@ -8,7 +8,11 @@ import { VERSION } from '../js/version.js';
 import { shuffle, sampleWith } from '../js/util.js';
 import { makePuzzle, shortestPath } from '../games/robot/game.js';
 import { makeTask, result } from '../games/math/game.js';
-import { makeEdges, piecePath } from '../games/puzzle/game.js';
+import { makeEdges, piecePath, GRIDS, COUNTS } from '../games/puzzle/game.js';
+import { SCENES } from '../games/puzzle/scenes.js';
+import { makePattern } from '../games/patterns/game.js';
+import { makeTune, ANIMALS } from '../games/orchestra/game.js';
+import { ITEMS, WEATHER } from '../games/weather/game.js';
 
 const root = new URL('..', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
@@ -114,8 +118,8 @@ test('plus & minus: results stay between 0 and 10, easy level only adds up to 5'
   }
 });
 
-test('dino puzzle: 9, 12 and 24 pieces, outer edges flat, neighbours fit together', () => {
-  for (const [cols, rows] of [[3, 3], [4, 3], [6, 4]]) {
+test('puzzle: 9 to 48 pieces, outer edges flat, neighbours fit together', () => {
+  for (const [cols, rows] of Object.values(GRIDS)) {
     const edges = makeEdges(cols, rows);
     assert.equal(edges.v.length * (edges.v[0].length + 1), cols * rows);
     const paths = [];
@@ -134,4 +138,39 @@ test('dino puzzle: 9, 12 and 24 pieces, outer edges flat, neighbours fit togethe
         `point ${top[i]},${top[i + 1]} of the lower piece is not on the upper piece`);
     }
   }
+});
+
+test('puzzle: every piece count has a grid of that size, every picture has texts in both languages', () => {
+  for (const n of COUNTS.flat()) assert.equal(GRIDS[n][0] * GRIDS[n][1], n);
+  for (const scene of SCENES) {
+    for (const key of ['name', 'obj', 'cheer', 'fact']) for (const lang of LANGS) assert.ok(scene[key]?.[lang], `${key}.${lang}`);
+    assert.match(scene.draw('t'), /<rect/);
+  }
+});
+
+test('patterns: repeat the unit at least twice, the gap is never in the first unit', () => {
+  for (const level of [1, 2, 3]) {
+    for (let i = 0; i < 300; i++) {
+      const { unit, seq, hole } = makePattern(level);
+      assert.ok(seq.length >= 2 * unit.length + 1 && seq.length <= 10, seq.join(''));
+      seq.forEach((l, k) => assert.equal(l, unit[k % unit.length]));
+      assert.ok(hole >= unit.length && hole < seq.length, `${seq.join('')} hole ${hole}`);
+      if (level < 3) assert.equal(hole, seq.length - 1);
+    }
+  }
+});
+
+test('orchestra: tunes have the right length and no animal twice in a row', () => {
+  for (const n of [2, 3, 4]) {
+    for (let i = 0; i < 200; i++) {
+      const tune = makeTune(n);
+      assert.equal(tune.length, n);
+      tune.forEach((a, k) => { assert.ok(ANIMALS[a]); if (k) assert.notEqual(a, tune[k - 1]); });
+    }
+  }
+});
+
+test('weather: every thing belongs to a weather and every weather has a thing', () => {
+  for (const item of ITEMS) assert.ok(WEATHER[item.w], item.icon);
+  for (const w of Object.keys(WEATHER)) assert.ok(ITEMS.some((i) => i.w === w), w);
 });

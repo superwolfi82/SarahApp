@@ -35,7 +35,9 @@ async function playToEnd(page, id, { navigate = true } = {}) {
   for (let step = 0; step < 200; step++) {
     if (await page.locator('.celebrate').isVisible()) return;
     if (id === 'puzzle') {
-      // Tap a piece, then tap its place on the board.
+      // Pick a picture (a different one each time), then tap a piece and tap its place on the board.
+      const pics = page.locator('.pic-btn');
+      if (await pics.count()) { await pics.nth(step % 6).click(); continue; }
       const piece = page.locator('.puzzle-tray .puzzle-piece').first();
       if (await piece.count()) {
         const [c, r] = [Number(await piece.getAttribute('data-col')), Number(await piece.getAttribute('data-row'))];
@@ -65,6 +67,8 @@ async function playToEnd(page, id, { navigate = true } = {}) {
       }
     } else {
       // Tap a wrong answer first (if any) to exercise the "not yet" path, then the right one.
+      // Games with a timer (breathing, teeth) start with a button, then run by themselves.
+      if (await page.locator('.start-btn').isVisible()) await page.locator('.start-btn').click();
       // Wait for the next task or the end-of-round celebration, whichever comes first.
       await page.locator('.choice[data-answer], .celebrate').first().waitFor();
       if (await page.locator('.celebrate').isVisible()) return;
@@ -120,9 +124,10 @@ test('choose the challenge: every game can be played on the tricky level and gro
   await context.close();
 });
 
-test('dino puzzle: a piece can be dragged to its place, a wrong place gives a hint', async () => {
+test('puzzle: a piece can be dragged to its place, a wrong place gives a hint', async () => {
   const { page, errors, context } = await openPage('iPad (gen 7)');
   await page.goto(`${BASE}#/play/puzzle`);
+  await page.locator('.pic-btn').nth(3).click(); // the ocean, 9 pieces (easy)
   const board = page.locator('.puzzle-board');
   const box = await board.boundingBox();
   const piece = page.locator('.puzzle-tray .puzzle-piece').first();
@@ -140,6 +145,22 @@ test('dino puzzle: a piece can be dragged to its place, a wrong place gives a hi
   assert.equal(await page.locator('.puzzle-board .puzzle-piece.in-place').count(), 0);
   await drag(c, r);
   assert.equal(await page.locator('.puzzle-board .puzzle-piece.in-place').count(), 1);
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
+test('puzzle: the tricky level offers 24, 35 or 48 pieces', async () => {
+  const { page, errors, context } = await openPage('iPhone 13');
+  await page.evaluate(() => localStorage.setItem('spielgarten.v1', JSON.stringify({ lang: 'de', sound: true, flowers: 0, trees: 0, tries: {}, levels: {}, plays: { puzzle: 5 } })));
+  await page.reload();
+  await page.goto(`${BASE}#/play/puzzle`);
+  await page.locator('.level-btn[data-level="3"]').click();
+  assert.deepEqual(await page.locator('.count-btn').evaluateAll((b) => b.map((x) => +x.dataset.count)), [24, 35, 48]);
+  await page.locator('.count-btn[data-count="48"]').click();
+  await page.locator('.pic-btn').nth(5).click();
+  await page.locator('.puzzle-tray .puzzle-piece').first().waitFor();
+  assert.match(await page.locator('.puzzle-counter').textContent(), /48/);
+  assert.equal(await page.locator('.puzzle-tray .puzzle-piece').count(), 8);
   assert.deepEqual(errors, []);
   await context.close();
 });

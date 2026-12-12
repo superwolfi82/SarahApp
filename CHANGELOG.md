@@ -3,6 +3,20 @@
 All notable changes. Versions follow `MAJOR.MINOR.PATCH`:
 a new game = MINOR, a fix = PATCH, a big redesign = MAJOR.
 
+## [0.6.0] – 2026-12-12
+
+### Added
+- Game: Patterns (011) – continue AB / AAB / ABC patterns; tricky: longer patterns and gaps in the middle.
+- Game: Weather & clothes (012) – animated weather, choose what fits; tricky: the other way round.
+- Game: Calm breathing (013) – breathe with a balloon and blow out the candles; no right or wrong.
+- Game: Brushing teeth (014) – a 1–2 minute brushing timer, area by area, germs disappear.
+- Game: Animal orchestra (015) – play tunes back on five singing animals, then make up a song.
+- `choiceGame`: optional `scene` picture and `exclude` rule for wrong options.
+
+### Changed
+- Dino puzzle is now **Puzzle** 🧩: six pictures (new: whale in the sea, rocket in space, farm), she
+  picks the picture and the number of pieces; the tricky level offers 24, 35 or 48 pieces.
+
 ## [0.5.0] – 2026-12-12
 
 ### Added

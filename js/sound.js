@@ -38,3 +38,8 @@ export const sfx = {
   tap: () => play([[660, 0, 0.07]], 'triangle', 0.08),
   win: () => play([[523, 0, 0.2], [659, 0.12, 0.2], [784, 0.24, 0.2], [1047, 0.36, 0.45]]),
 };
+
+/** One musical note (for the music games). Respects the sound switch. */
+export function note(freq, { dur = 0.45, type = 'sine', vol = 0.16, at = 0 } = {}) {
+  play([[freq, at, dur]], type, vol);
+}

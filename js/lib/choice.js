@@ -18,6 +18,8 @@ export function progressDots(total) {
  * cfg.onCorrect(item)        optional extra sentence after praise
  * cfg.onWrong(item, target)  optional teaching hint
  * cfg.nextDelay     ms before the next task (default 1700)
+ * cfg.scene(item)   optional picture shown above the options (e.g. the weather)
+ * cfg.exclude(item, target)  optional: true if `item` must not be offered next to `target`
  */
 export function choiceGame(root, ctx, cfg) {
   const rounds = cfg.rounds ?? 5;
@@ -25,7 +27,8 @@ export function choiceGame(root, ctx, cfg) {
   const progress = progressDots(rounds);
   const promptEl = el('div', { class: 'prompt' });
   const area = el('div', { class: 'choices' });
-  root.append(progress.node, promptEl, area);
+  const sceneEl = cfg.scene ? el('div', { class: 'choice-scene' }) : null;
+  root.append(...[progress.node, promptEl, sceneEl, area].filter(Boolean));
 
   let done = 0;
   let last = null;
@@ -37,7 +40,9 @@ export function choiceGame(root, ctx, cfg) {
     last = target;
     let locked = false;
 
-    const buttons = sampleWith(cfg.pool, target, optionCount).map((item) => {
+    const pool = cfg.exclude ? cfg.pool.filter((x) => x === target || !cfg.exclude(x, target)) : cfg.pool;
+    sceneEl?.replaceChildren(cfg.scene(target));
+    const buttons = sampleWith(pool, target, optionCount).map((item) => {
       const isTarget = item === target;
       const btn = el('button', {
         class: 'choice',

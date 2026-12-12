@@ -14,10 +14,15 @@ round grows a flower in the child's garden. After a few rounds she can choose th
 | 🔢 Zählen / Counting | counting to 5 (later 8) | strategy over guessing |
 | 🐮 Tiere / Animals | animals and their sounds | curiosity |
 | 😊 Gefühle / Feelings | naming feelings, coping strategies | all feelings are okay |
+| 🌬️ Ruhig atmen / Calm breathing | slow breathing to calm down | I can help myself feel better |
 | 🃏 Memo / Memory | memory, concentration | persistence – it grows with practice |
 | 🔺 Formen / Shapes | shapes and their features | look carefully |
+| 🔁 Muster / Patterns | continuing patterns (AB, AAB, ABC …) | say it out loud, look closely |
+| 🌦️ Wetter & Kleidung / Weather & clothes | weather and what to wear | think it through |
 | 🪥 Tagesablauf / My day | order of daily routines, hygiene | step by step |
-| 🦕 Dino-Puzzle / Dino puzzle | jigsaw with 9, 12 or 24 pieces, dino facts | patience, piece by piece |
+| 🦷 Zähne putzen / Brushing teeth | a 1–2 minute brushing timer, all areas | keep going to the end |
+| 🧩 Puzzle | jigsaw with 9 to 48 pieces, six pictures, facts | patience, piece by piece |
+| 🎵 Tier-Orchester / Animal orchestra | listening, playing tunes back, own songs | practice makes progress |
 | ➕ Plus & Minus | adding and taking away up to 10 | strategies, asking for help |
 | 🤖 Roboter / Robot | first coding: planning steps, directions | debugging is normal |
 
@@ -30,7 +35,12 @@ round grows a flower in the child's garden. After a few rounds she can choose th
   <img src="docs/screenshots/routines-tablet.png" width="48%" alt="My day: putting a routine in order">
   <img src="docs/screenshots/level-picker-tablet.png" width="48%" alt="Choose the challenge">
   <img src="docs/screenshots/robot-tablet.png" width="48%" alt="Robot: first coding">
-  <img src="docs/screenshots/puzzle-tablet.png" width="48%" alt="Dino puzzle">
+  <img src="docs/screenshots/puzzle-tablet.png" width="48%" alt="Puzzle">
+  <img src="docs/screenshots/puzzle-picker-tablet.png" width="48%" alt="Puzzle: pick a picture and the number of pieces">
+  <img src="docs/screenshots/patterns-tablet.png" width="48%" alt="Patterns">
+  <img src="docs/screenshots/weather-tablet.png" width="48%" alt="Weather and clothes">
+  <img src="docs/screenshots/teeth-tablet.png" width="48%" alt="Brushing teeth timer">
+  <img src="docs/screenshots/orchestra-tablet.png" width="48%" alt="Animal orchestra">
 </p>
 
 ## Run it locally
