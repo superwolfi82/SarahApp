@@ -10,12 +10,14 @@ and is released by merging to `main`.
 ```
 
 ## 1. Idea
-Write a line in [BACKLOG.md](BACKLOG.md): what she would learn and which mindset/behaviour it supports.
+Add an idea card to [IDEAS.md](IDEAS.md): what she would learn, which mindset/behaviour it supports,
+a short sketch of the gameplay. Pick the next game where the coverage table shows a gap and mark it ⭐.
 
 ## 2. Spec
 1. Copy [specs/TEMPLATE.md](specs/TEMPLATE.md) to `specs/NNN-<game-id>.md` (next free number).
 2. Fill in goals, gameplay, feedback, difficulty and acceptance criteria. Keep it to one page.
 3. Status: `Draft` → `Approved` once you are happy with it. Only approved specs get built.
+4. In [IDEAS.md](IDEAS.md), set the idea to 📝 and link the spec.
 
 The platform rules every game must follow live in [specs/000-platform.md](specs/000-platform.md).
 
@@ -32,14 +34,14 @@ The platform rules every game must follow live in [specs/000-platform.md](specs/
 - Manual check on a real tablet (see checklist below). CI runs `npm test` on every push.
 
 ## 5. Release
-1. Set the spec status to `Released`.
+1. Set the spec status to `Released` and move the idea to *Already built* in [IDEAS.md](IDEAS.md).
 2. Bump the version in `package.json`, `js/version.js` **and** `sw.js`, add a `CHANGELOG.md` entry
    (tests check they agree).
 3. Merge to `main` → GitHub Actions tests and deploys to GitHub Pages automatically.
 
 ## 6. Observe
 Play together. Note in the spec's *Observations* section what worked, what was too hard or too easy,
-and turn it into backlog items.
+and turn it into new idea cards.
 
 ## Definition of Done
 - [ ] Spec approved, acceptance criteria met

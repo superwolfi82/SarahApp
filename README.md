@@ -43,7 +43,7 @@ To try it on a tablet in your home network, open `http://<your-computer-ip>:8080
 Idea → **Spec** → Build → **Test** → **Release** → Observe. See [docs/SDLC.md](docs/SDLC.md).
 
 - Product & platform spec: [docs/specs/000-platform.md](docs/specs/000-platform.md)
-- Game specs: [docs/specs/](docs/specs/) · ideas: [docs/BACKLOG.md](docs/BACKLOG.md)
+- Game specs: [docs/specs/](docs/specs/) · idea collection: [docs/IDEAS.md](docs/IDEAS.md)
 - Release notes: [CHANGELOG.md](CHANGELOG.md)
 
 ## Project layout
