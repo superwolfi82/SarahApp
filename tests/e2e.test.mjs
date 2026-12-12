@@ -34,6 +34,21 @@ async function playToEnd(page, id, { navigate = true } = {}) {
   if (navigate) await page.goto(`${BASE}#/play/${id}`);
   for (let step = 0; step < 200; step++) {
     if (await page.locator('.celebrate').isVisible()) return;
+    if (id === 'puzzle') {
+      // Tap a piece, then tap its place on the board.
+      const piece = page.locator('.puzzle-tray .puzzle-piece').first();
+      if (await piece.count()) {
+        const [c, r] = [Number(await piece.getAttribute('data-col')), Number(await piece.getAttribute('data-row'))];
+        const cols = Number(await page.evaluate(() => Math.max(...[...document.querySelectorAll('.puzzle-piece')].map((p) => +p.dataset.col)) + 1));
+        const rows = Number(await page.evaluate(() => Math.max(...[...document.querySelectorAll('.puzzle-piece')].map((p) => +p.dataset.row)) + 1));
+        await piece.click();
+        const box = await page.locator('.puzzle-board').boundingBox();
+        await page.locator('.puzzle-board').click({ position: { x: ((c + 0.5) / cols) * box.width, y: ((r + 0.5) / rows) * box.height } });
+      } else {
+        await page.waitForTimeout(150); // last piece placed – the celebration follows
+      }
+      continue;
+    }
     if (id === 'robot') {
       const board = page.locator('.robot-board');
       const puzzle = await board.getAttribute('data-puzzle');
@@ -101,6 +116,30 @@ test('choose the challenge: every game can be played on the tricky level and gro
   // The last choice is remembered and highlighted next time.
   await page.goto(`${BASE}#/play/${GAMES[0].id}`);
   assert.equal(await page.locator('.level-btn.last').getAttribute('data-level'), '3');
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
+test('dino puzzle: a piece can be dragged to its place, a wrong place gives a hint', async () => {
+  const { page, errors, context } = await openPage('iPad (gen 7)');
+  await page.goto(`${BASE}#/play/puzzle`);
+  const board = page.locator('.puzzle-board');
+  const box = await board.boundingBox();
+  const piece = page.locator('.puzzle-tray .puzzle-piece').first();
+  const [c, r] = [Number(await piece.getAttribute('data-col')), Number(await piece.getAttribute('data-row'))];
+  // Wrong place first (the opposite corner cell), then the right place – both by dragging.
+  const drag = async (cx, cy) => {
+    const p = await piece.boundingBox();
+    await page.mouse.move(p.x + p.width / 2, p.y + p.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(p.x + p.width / 2 + 20, p.y + p.height / 2 + 20, { steps: 3 });
+    await page.mouse.move(box.x + ((cx + 0.5) / 3) * box.width, box.y + ((cy + 0.5) / 3) * box.height, { steps: 8 });
+    await page.mouse.up();
+  };
+  await drag(2 - c === c ? (c + 1) % 3 : 2 - c, r);
+  assert.equal(await page.locator('.puzzle-board .puzzle-piece.in-place').count(), 0);
+  await drag(c, r);
+  assert.equal(await page.locator('.puzzle-board .puzzle-piece.in-place').count(), 1);
   assert.deepEqual(errors, []);
   await context.close();
 });

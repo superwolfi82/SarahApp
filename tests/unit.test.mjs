@@ -8,6 +8,7 @@ import { VERSION } from '../js/version.js';
 import { shuffle, sampleWith } from '../js/util.js';
 import { makePuzzle, shortestPath } from '../games/robot/game.js';
 import { makeTask, result } from '../games/math/game.js';
+import { makeEdges, piecePath } from '../games/puzzle/game.js';
 
 const root = new URL('..', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
@@ -109,6 +110,28 @@ test('plus & minus: results stay between 0 and 10, easy level only adds up to 5'
       assert.ok(t.a >= 1 && t.b >= 1, JSON.stringify(t));
       if (level === 1) assert.ok(t.op === 'plus' && r <= 5, JSON.stringify(t));
       if (t.op === 'minus') assert.ok(r >= 1, JSON.stringify(t));
+    }
+  }
+});
+
+test('dino puzzle: 9, 12 and 24 pieces, outer edges flat, neighbours fit together', () => {
+  for (const [cols, rows] of [[3, 3], [4, 3], [6, 4]]) {
+    const edges = makeEdges(cols, rows);
+    assert.equal(edges.v.length * (edges.v[0].length + 1), cols * rows);
+    const paths = [];
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) paths.push(piecePath(c, r, cols, rows, edges));
+    assert.equal(paths.length, cols * rows);
+    // Each inner side has a tab (4 curve commands: 2 per tab), outer sides are straight.
+    const curves = (p) => (p.match(/C/g) || []).length;
+    const innerSides = (c, r) => [r > 0, c < cols - 1, r < rows - 1, c > 0].filter(Boolean).length;
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) assert.equal(curves(paths[r * cols + c]), 2 * innerSides(c, r));
+    // The bottom side of a piece and the top side of the piece below are the same curve.
+    const coords = (p) => p.match(/-?\d+\.?\d*/g).map(Number);
+    const top = coords(paths[cols]).slice(2, 16); // piece (0,1): first side after M
+    const bottomOfAbove = coords(paths[0]);
+    for (let i = 0; i < top.length; i += 2) {
+      assert.ok(bottomOfAbove.some((v, j) => j % 2 === 0 && Math.abs(v - top[i]) < 0.2 && Math.abs(bottomOfAbove[j + 1] - top[i + 1]) < 0.2),
+        `point ${top[i]},${top[i + 1]} of the lower piece is not on the upper piece`);
     }
   }
 });

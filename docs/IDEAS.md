@@ -22,7 +22,7 @@ All ideas for future games, grouped by skill area. When we want to build one, it
 | Skill area | Games so far | Ideas waiting |
 |------------|--------------|---------------|
 | 🗣️ Language & listening | Animals | 5 |
-| 🔢 Numbers, shapes & logic | Counting, Shapes, Plus & Minus | 5 |
+| 🔢 Numbers, shapes & logic | Counting, Shapes, Plus & Minus, Dino puzzle | 5 |
 | 🌍 World around us | Animals | 4 |
 | ❤️ Feelings & getting along | Feelings | 4 |
 | 🪥 Body, health & habits | My day | 4 |
@@ -85,6 +85,11 @@ behaviour value. For a balanced mix, alternate between an easy area game and a �
 ### I-09 Shape puzzle / Formen-Puzzle · 💡 · M · 3+
 - **Learns:** shapes and spatial thinking – which shape fits into which hole
 - **Sketch:** a house outline made of shapes; tap a shape, then its hole (tap, not drag – easier for small hands).
+
+### I-46 Dino puzzle / Dino-Puzzle · ✅ [Dino puzzle](specs/010-puzzle.md) · M · 3+
+- **Learns:** jigsaw with 9, 12 or 24 real puzzle pieces, spatial thinking, fine motor skills, a dino fact
+- **Mindset:** patience – piece by piece; on tricky the preview is help she can ask for
+- **Next ideas:** more pictures (ocean, space, farm), 35/48 pieces, pieces that must be rotated
 
 ### I-10 Dice game / Würfeln · 💡 · M · 4+
 - **Learns:** recognising dice pictures 1–6 without counting, simple adding
@@ -312,6 +317,7 @@ Ideas for even more challenge later:
 | Daily routines | 🪥 My day | [007](specs/007-routines.md) |
 | I-36 Plus & minus | ➕ Plus & Minus | [008](specs/008-math.md) |
 | I-32 Robot path | 🤖 Robot | [009](specs/009-robot.md) |
+| I-46 Dino puzzle | 🦕 Dino puzzle | [010](specs/010-puzzle.md) |
 | I-45 Choose the challenge | platform (all games) | [000](specs/000-platform.md) |
 
 ---

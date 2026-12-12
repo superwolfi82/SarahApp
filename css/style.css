@@ -355,3 +355,33 @@ button {
 @keyframes fly { from { left: -10%; opacity: 0; } 30% { opacity: 1; } 60% { left: 60%; } to { left: 110%; opacity: 0; } }
 .show-btn { padding: 18px 26px; border-radius: 999px; background: #fff3c4; box-shadow: var(--shadow); font-size: 1.4rem; font-weight: 800; }
 .equation { font-size: clamp(2.4rem, 9vw, 4rem); font-weight: 900; letter-spacing: 4px; }
+
+/* ---------- dino puzzle ---------- */
+.puzzle-root { --bw: min(92vw, calc((100dvh - 330px) * 1.5), 760px); }
+.puzzle-area { display: flex; flex-direction: column; align-items: center; gap: 14px; width: 100%; }
+@media (orientation: landscape) and (min-width: 700px) {
+  .puzzle-root { --bw: min(60vw, calc((100dvh - 210px) * 1.5), 820px); }
+  .puzzle-area { flex-direction: row; align-items: flex-start; justify-content: center; }
+  .puzzle-side { width: min(34vw, 380px); }
+}
+.puzzle-board {
+  position: relative; width: var(--bw); aspect-ratio: 3 / 2; flex: none;
+  border-radius: 14px; background: #fffdf5; box-shadow: var(--shadow);
+}
+.puzzle-guide { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.puzzle-ghost { transition: opacity 0.4s; }
+.puzzle-board.done { animation: pop 0.8s ease; }
+.puzzle-board.done .puzzle-piece svg path:last-child { stroke: transparent; transition: stroke 1s; }
+.puzzle-side { display: flex; flex-direction: column; align-items: center; gap: 10px; width: var(--bw); }
+.puzzle-tray { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; min-height: 80px; }
+.puzzle-counter { font-weight: 800; opacity: 0.7; }
+.puzzle-piece {
+  width: calc(var(--bw) * var(--fw) * 0.62);
+  touch-action: none; cursor: grab;
+  filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.25));
+}
+.puzzle-piece svg { display: block; width: 100%; height: auto; overflow: visible; }
+.puzzle-piece.selected { filter: drop-shadow(0 0 6px #ff8a65) drop-shadow(0 0 3px #ff8a65); transform: scale(1.06); }
+.puzzle-piece.dragging { position: fixed; z-index: 20; cursor: grabbing; filter: drop-shadow(0 8px 6px rgba(0, 0, 0, 0.3)); }
+.puzzle-piece.in-place { position: absolute; pointer-events: none; filter: none; animation: pop 0.35s ease; }
+.puzzle-defs { position: absolute; width: 0; height: 0; overflow: hidden; }

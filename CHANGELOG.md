@@ -3,6 +3,12 @@
 All notable changes. Versions follow `MAJOR.MINOR.PATCH`:
 a new game = MINOR, a fix = PATCH, a big redesign = MAJOR.
 
+## [0.5.0] – 2026-12-12
+
+### Added
+- Game: Dino puzzle (010) – real jigsaw pieces, 9 / 12 / 24 pieces by level, three original dinosaur
+  pictures, drag or tap to place, a dino fact at the end, preview on request on the tricky level.
+
 ## [0.4.0] – 2026-12-12
 
 ### Added

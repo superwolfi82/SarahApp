@@ -17,6 +17,7 @@ round grows a flower in the child's garden. After a few rounds she can choose th
 | 🃏 Memo / Memory | memory, concentration | persistence – it grows with practice |
 | 🔺 Formen / Shapes | shapes and their features | look carefully |
 | 🪥 Tagesablauf / My day | order of daily routines, hygiene | step by step |
+| 🦕 Dino-Puzzle / Dino puzzle | jigsaw with 9, 12 or 24 pieces, dino facts | patience, piece by piece |
 | ➕ Plus & Minus | adding and taking away up to 10 | strategies, asking for help |
 | 🤖 Roboter / Robot | first coding: planning steps, directions | debugging is normal |
 
@@ -29,6 +30,7 @@ round grows a flower in the child's garden. After a few rounds she can choose th
   <img src="docs/screenshots/routines-tablet.png" width="48%" alt="My day: putting a routine in order">
   <img src="docs/screenshots/level-picker-tablet.png" width="48%" alt="Choose the challenge">
   <img src="docs/screenshots/robot-tablet.png" width="48%" alt="Robot: first coding">
+  <img src="docs/screenshots/puzzle-tablet.png" width="48%" alt="Dino puzzle">
 </p>
 
 ## Run it locally

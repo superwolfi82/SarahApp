@@ -9,5 +9,6 @@ import shapes from '../games/shapes/game.js';
 import routines from '../games/routines/game.js';
 import robot from '../games/robot/game.js';
 import math from '../games/math/game.js';
+import puzzle from '../games/puzzle/game.js';
 
-export const GAMES = [colors, counting, animals, feelings, memory, shapes, routines, math, robot];
+export const GAMES = [colors, counting, animals, feelings, memory, shapes, routines, puzzle, math, robot];
